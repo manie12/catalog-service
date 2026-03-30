@@ -1,6 +1,3 @@
-// ========================================
-// 2) Update GlobalExceptionHandler to handle TicketException
-// ========================================
 package io.catalog.catalog.exception;
 
 import io.catalog.catalog.datatype.CatalogErrorType;
@@ -74,17 +71,19 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * NEW: Business exception mapping — returns the exact TicketErrorType code/message,
-     * and optional data if provided.
+     * Business exception mapping — returns the exact CatalogErrorType code/message,
+     * plus optional data when provided.
      */
     @ExceptionHandler(CatalogException.class)
-    public Mono<ResponseEntity<HttpResponse<Object>>> handleTicketException(
+    public Mono<ResponseEntity<HttpResponse<Object>>> handleCatalogException(
             CatalogException ex,
             ServerHttpRequest request
     ) {
         String requestId = resolveRequestId(request);
 
-        CatalogErrorType type = ex.getErrorType() != null ? ex.getErrorType() : CatalogErrorType.GENERIC_ERROR;
+        CatalogErrorType type =
+                ex.getErrorType() != null ? ex.getErrorType() : CatalogErrorType.GENERIC_ERROR;
+
         HttpResponse<Object> body = ResponseFactory.of(requestId, type, ex.getData());
 
         return Mono.just(ResponseEntity.ok(body));
@@ -102,10 +101,6 @@ public class GlobalExceptionHandler {
 
         return Mono.just(ResponseEntity.ok(body));
     }
-
-    // -----------------------
-    // Helpers
-    // -----------------------
 
     private String resolveRequestId(ServerHttpRequest request) {
         String header = request.getHeaders().getFirst("X-Request-Id");

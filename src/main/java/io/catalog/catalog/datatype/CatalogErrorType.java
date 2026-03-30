@@ -26,6 +26,8 @@ public enum CatalogErrorType {
     // -------------------------------------------------
     INVALID_REQUEST("CAT_400_001", "Invalid request", "The request is invalid."),
     INTERNAL_ERROR("CAT_500_001", "Internal error", "An internal error occurred."),
+    VALIDATION_ERROR("400", "Validation error", "Validation failed"),
+    GENERIC_ERROR("500", "Generic error", "Something went wrong"),
 
     // -------------------------------------------------
     // Tenant

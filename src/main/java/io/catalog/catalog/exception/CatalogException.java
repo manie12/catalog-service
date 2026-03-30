@@ -1,20 +1,17 @@
-// ========================================
-// 1) TicketException
-// ========================================
 package io.catalog.catalog.exception;
 
 import io.catalog.catalog.datatype.CatalogErrorType;
-import lombok.Data;
+import lombok.Getter;
 
 /**
- * A lightweight business exception that carries TicketErrorType (+ optional data).
- * This allows GlobalExceptionHandler to return the exact business code instead of VALIDATION_ERROR.
+ * Lightweight business exception carrying CatalogErrorType (+ optional data).
+ * Allows GlobalExceptionHandler to return the exact business code/message.
  */
-@Data
+@Getter
 public class CatalogException extends RuntimeException {
 
     private final CatalogErrorType errorType;
-    private final Object data; // optional (may be null)
+    private final Object data;
 
     public CatalogException(CatalogErrorType errorType) {
         this(errorType, null, null);
@@ -25,12 +22,11 @@ public class CatalogException extends RuntimeException {
     }
 
     public CatalogException(CatalogErrorType errorType, Object data, Throwable cause) {
-        super(errorType != null ? errorType.getStatusMessage() : "Ticket error", cause);
+        super(errorType != null ? errorType.getStatusMessage() : "Catalog error", cause);
         this.errorType = errorType;
         this.data = data;
     }
 
-    // Convenience factories (optional)
     public static CatalogException of(CatalogErrorType type) {
         return new CatalogException(type);
     }
