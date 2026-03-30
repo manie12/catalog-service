@@ -383,7 +383,6 @@ public class CatalogValidator {
                                     .filter(pl -> pl.getMarketSegmentId() == null || pl.getMarketSegmentId().equals(marketSegmentId))
                                     .filter(pl -> isWithinWindow(businessTime, pl.getEffectiveFrom(), pl.getEffectiveTo()))
                                     .map(pl -> rule))
-                            .next()
                             .switchIfEmpty(Mono.defer(() -> {
                                 log.warn("[validatePriceRule] No applicable price rule found: offerId={}, currency={}, quantity={}",
                                         offerId, currency, quantity);
