@@ -9,6 +9,8 @@ import java.util.UUID;
 
 public interface CountryJurisdictionRepository extends ReactiveCrudRepository<CountryJurisdictionEntity, UUID> {
 
+    Mono<CountryJurisdictionEntity> findByCountryCode(String countryCode);
+
     @Query("""
         SELECT *
         FROM country_jurisdictions
