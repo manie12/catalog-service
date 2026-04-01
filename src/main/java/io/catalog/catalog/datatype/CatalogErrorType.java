@@ -182,6 +182,35 @@ public enum CatalogErrorType {
     ATTRIBUTE_VALUE_TYPE_MISMATCH("CAT_400_185", "Attribute value type mismatch", "The provided value type does not match the attribute definition data type."),
 
     // -------------------------------------------------
+    // ProductContent
+    // -------------------------------------------------
+    PRODUCT_CONTENT_NOT_FOUND("CAT_404_190", "Product content not found", "The product content was not found."),
+    PRODUCT_CONTENT_ALREADY_EXISTS("CAT_400_191", "Product content already exists", "Product content already exists for this scope, type and language."),
+    PRODUCT_CONTENT_REQUEST_REQUIRED("CAT_400_192", "Product content request required", "The product content request body is required."),
+    PRODUCT_CONTENT_REQUEST_INVALID("CAT_400_193", "Product content request invalid", "The product content request is invalid."),
+    PRODUCT_CONTENT_SCOPE_MISMATCH("CAT_400_194", "Product content scope mismatch", "The product content scope does not match."),
+
+    // ProductContent - Field Validation
+    PRODUCT_CONTENT_SCOPE_TYPE_REQUIRED("CAT_400_195", "Product content scope type required", "The product content scope type is required."),
+    PRODUCT_CONTENT_SCOPE_TYPE_INVALID("CAT_400_196", "Product content scope type invalid", "The provided product content scope type is not valid."),
+    PRODUCT_CONTENT_PRODUCT_ID_REQUIRED("CAT_400_197", "Product content product ID required", "The product ID is required for PRODUCT scoped content."),
+    PRODUCT_CONTENT_VARIANT_ID_REQUIRED("CAT_400_198", "Product content variant ID required", "The variant ID is required for VARIANT scoped content."),
+    PRODUCT_CONTENT_OFFER_ID_REQUIRED("CAT_400_199", "Product content offer ID required", "The offer ID is required for OFFER scoped content."),
+    PRODUCT_CONTENT_TYPE_REQUIRED("CAT_400_200", "Product content type required", "The content type is required."),
+    PRODUCT_CONTENT_TYPE_INVALID("CAT_400_201", "Product content type invalid", "The provided content type is not valid."),
+    PRODUCT_CONTENT_LANGUAGE_REQUIRED("CAT_400_202", "Product content language required", "The language code is required."),
+    PRODUCT_CONTENT_LANGUAGE_TOO_LONG("CAT_400_203", "Product content language too long", "The language code must not exceed 10 characters."),
+    PRODUCT_CONTENT_TITLE_REQUIRED("CAT_400_204", "Product content title required", "The content title is required."),
+    PRODUCT_CONTENT_TITLE_TOO_LONG("CAT_400_205", "Product content title too long", "The content title must not exceed 255 characters."),
+    PRODUCT_CONTENT_SUBTITLE_TOO_LONG("CAT_400_206", "Product content subtitle too long", "The content subtitle must not exceed 255 characters."),
+    PRODUCT_CONTENT_SHORT_DESC_TOO_LONG("CAT_400_207", "Product content short description too long", "The short description must not exceed 500 characters."),
+    PRODUCT_CONTENT_SEO_TITLE_TOO_LONG("CAT_400_208", "Product content SEO title too long", "The SEO title must not exceed 255 characters."),
+    PRODUCT_CONTENT_SEO_DESC_TOO_LONG("CAT_400_209", "Product content SEO description too long", "The SEO description must not exceed 500 characters."),
+    PRODUCT_CONTENT_SORT_ORDER_INVALID("CAT_400_210", "Product content sort order invalid", "The sort order must be zero or greater."),
+    PRODUCT_CONTENT_STATUS_INVALID("CAT_400_211", "Product content status invalid", "The provided product content status is not valid."),
+    PRODUCT_CONTENT_EFFECTIVE_RANGE_INVALID("CAT_400_212", "Product content effective range invalid", "The product content effective date range is invalid."),
+
+    // -------------------------------------------------
     // Currency / Pricing
     // -------------------------------------------------
     INVALID_CURRENCY("CAT_400_200", "Invalid currency", "The currency is invalid."),
@@ -211,7 +240,24 @@ public enum CatalogErrorType {
     // Eligibility
     // -------------------------------------------------
     ELIGIBILITY_RULE_FAILED("CAT_403_500", "Eligibility rule failed", "The eligibility rule failed."),
-    ELIGIBILITY_FAILED("CAT_403_501", "Eligibility failed", "The item is not eligible for this request.");
+    ELIGIBILITY_FAILED("CAT_403_501", "Eligibility failed", "The item is not eligible for this request."),
+
+    // ProductEligibilityAssignment
+    ELIGIBILITY_ASSIGNMENT_NOT_FOUND("CAT_404_510", "Eligibility assignment not found", "The product eligibility assignment was not found."),
+    ELIGIBILITY_ASSIGNMENT_ALREADY_EXISTS("CAT_400_511", "Eligibility assignment already exists", "An eligibility assignment already exists for this scope and rule."),
+    ELIGIBILITY_ASSIGNMENT_REQUEST_REQUIRED("CAT_400_512", "Eligibility assignment request required", "The eligibility assignment request body is required."),
+    ELIGIBILITY_ASSIGNMENT_REQUEST_INVALID("CAT_400_513", "Eligibility assignment request invalid", "The eligibility assignment request is invalid."),
+
+    // ProductEligibilityAssignment - Field Validation
+    ELIGIBILITY_ASSIGNMENT_SCOPE_TYPE_REQUIRED("CAT_400_514", "Eligibility assignment scope type required", "The scope type is required."),
+    ELIGIBILITY_ASSIGNMENT_SCOPE_TYPE_INVALID("CAT_400_515", "Eligibility assignment scope type invalid", "The provided scope type is not valid."),
+    ELIGIBILITY_ASSIGNMENT_PRODUCT_ID_REQUIRED("CAT_400_516", "Eligibility assignment product ID required", "The product ID is required for PRODUCT scoped assignments."),
+    ELIGIBILITY_ASSIGNMENT_VARIANT_ID_REQUIRED("CAT_400_517", "Eligibility assignment variant ID required", "The variant ID is required for VARIANT scoped assignments."),
+    ELIGIBILITY_ASSIGNMENT_OFFER_ID_REQUIRED("CAT_400_518", "Eligibility assignment offer ID required", "The offer ID is required for OFFER scoped assignments."),
+    ELIGIBILITY_ASSIGNMENT_RULE_ID_REQUIRED("CAT_400_519", "Eligibility assignment rule ID required", "The eligibility rule ID is required."),
+    ELIGIBILITY_ASSIGNMENT_RULE_NOT_FOUND("CAT_404_520", "Eligibility rule not found", "The referenced eligibility rule was not found."),
+    ELIGIBILITY_ASSIGNMENT_RULE_INACTIVE("CAT_403_521", "Eligibility rule inactive", "The referenced eligibility rule is inactive."),
+    ELIGIBILITY_ASSIGNMENT_EFFECTIVE_RANGE_INVALID("CAT_400_522", "Eligibility assignment effective range invalid", "The eligibility assignment effective date range is invalid.");
 
     private final String code;
     private final String statusMessage;
