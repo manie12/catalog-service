@@ -41,6 +41,17 @@ public class SharedUtils {
         }
         return null;
     }
+    public Boolean defaultBoolean(Boolean value, boolean defaultValue) {
+        return value != null ? value : defaultValue;
+    }
+
+    public String normalizeCode(String code) {
+        return code != null ? code.trim() : null;
+    }
+
+    public String normalizeText(String value) {
+        return value != null ? value.trim() : null;
+    }
 
     @SneakyThrows
     public <T> T fromJsonToObject(String json, Class<T> c) {

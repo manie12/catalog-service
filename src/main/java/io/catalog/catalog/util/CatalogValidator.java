@@ -18,6 +18,7 @@ import reactor.core.scheduler.Schedulers;
 
 import java.time.OffsetDateTime;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -673,5 +674,11 @@ public class CatalogValidator {
             return Mono.error(CatalogException.of(errorType));
         }
         return Mono.empty();
+    }
+    public CatalogException validationError(String field, String message) {
+        return new CatalogException(CatalogErrorType.VALIDATION_ERROR, Map.of(
+                "field", field,
+                "message", message
+        ));
     }
 }

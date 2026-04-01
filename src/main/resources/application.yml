@@ -23,7 +23,7 @@ spring:
   flyway:
     enabled: false
     locations: classpath:db/migration
-    url: ${SPRING_FLYWAY_URL:jdbc:postgresql://localhost:5433/catalog}
+    url: ${SPRING_FLYWAY_URL:jdbc:postgresql://localhost:5433/ticketing}
     user: ${SPRING_FLYWAY_USER:postgres}
     password: ${SPRING_FLYWAY_PASSWORD:postgres}
     schemas: ${SPRING_FLYWAY_SCHEMA:catalog}

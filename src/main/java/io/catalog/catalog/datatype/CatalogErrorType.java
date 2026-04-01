@@ -20,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 @ToString
 @Getter
 public enum CatalogErrorType {
+    SUCCESS("00", "Success", "Success"),
 
     // -------------------------------------------------
     // Generic
@@ -48,12 +49,41 @@ public enum CatalogErrorType {
     JURISDICTION_NOT_SUPPORTED("CAT_404_020", "Jurisdiction not supported", "The jurisdiction is not supported."),
     JURISDICTION_DISABLED("CAT_403_020", "Jurisdiction disabled", "The jurisdiction is disabled."),
 
+
+    // -------------------------------------------------
+    // Product Type
+    // -------------------------------------------------
+    PRODUCT_TYPE_NOT_FOUND("CAT_404_050", "Product type not found", "The product type was not found."),
+    PRODUCT_TYPE_INACTIVE("CAT_403_050", "Product type inactive", "The product type is inactive."),
+    PRODUCT_TYPE_ALREADY_EXISTS("CAT_400_051", "Product type already exists", "A product type with the same code already exists."),
+    PRODUCT_TYPE_CODE_INVALID("CAT_400_052", "Product type code invalid", "The product type code is invalid."),
+    PRODUCT_TYPE_REQUEST_INVALID("CAT_400_053", "Product type request invalid", "The product type request is invalid."),
+    PRODUCT_TYPE_REQUEST_REQUIRED("CAT_400_054", "Product type request required", "The product type request body is required."),
+    PRODUCT_TYPE_IN_USE("CAT_409_055", "Product type in use", "The product type is currently in use and cannot be modified."),
+    PRODUCT_TYPE_MISMATCH("CAT_400_056", "Product type mismatch", "The product type does not match the expected type."),
+
+    // Product Type - Field Validation
+    PRODUCT_TYPE_NAME_REQUIRED("CAT_400_057", "Product type name required", "The product type name is required."),
+    PRODUCT_TYPE_NAME_TOO_LONG("CAT_400_058", "Product type name too long", "The product type name must not exceed 100 characters."),
+    PRODUCT_TYPE_CODE_REQUIRED("CAT_400_059", "Product type code required", "The product type code is required."),
+    PRODUCT_TYPE_CODE_TOO_LONG("CAT_400_060", "Product type code too long", "The product type code must not exceed 50 characters."),
+    PRODUCT_TYPE_CODE_FORMAT_INVALID("CAT_400_061", "Product type code format invalid", "The product type code must contain only alphanumeric characters, hyphens, or underscores."),
+    PRODUCT_TYPE_DESCRIPTION_TOO_LONG("CAT_400_062", "Product type description too long", "The product type description must not exceed 255 characters."),
+    PRODUCT_TYPE_STATUS_INVALID("CAT_400_063", "Product type status invalid", "The provided product type status is not valid."),
+    PRODUCT_TYPE_SCOPE_INVALID("CAT_400_064", "Product type scope invalid", "The provided product type scope is not valid."),
+    PRODUCT_TYPE_DUPLICATE_ATTRIBUTE("CAT_400_065", "Product type duplicate attribute", "Duplicate attribute found in the product type definition."),
+    PRODUCT_TYPE_ATTRIBUTE_REQUIRED("CAT_400_066", "Product type attribute required", "One or more required attributes are missing from the product type."),
+
     // -------------------------------------------------
     // Product / Variant / Offer
     // -------------------------------------------------
     PRODUCT_NOT_FOUND("CAT_404_100", "Product not found", "The product was not found."),
     PRODUCT_INACTIVE("CAT_403_100", "Product inactive", "The product is inactive."),
     PRODUCT_NOT_EFFECTIVE("CAT_403_101", "Product not effective", "The product is outside its effective period."),
+    PRODUCT_ALREADY_EXIST("CAT_400_102", "Product already exists", "A product with the same code already exists."),
+    PRODUCT_CODE_INVALID("CAT_400_103", "Product code invalid", "The product code is invalid."),
+    PRODUCT_REQUEST_INVALID("CAT_400_104", "Product request invalid", "The product request is invalid."),
+    PRODUCT_REQUEST_REQUIRED("CAT_400_105", "Product request required", "The product request body is required."),
 
     PRODUCT_VARIANT_NOT_FOUND("CAT_404_110", "Product variant not found", "The product variant was not found."),
     PRODUCT_VARIANT_MISMATCH("CAT_400_111", "Product variant mismatch", "The product variant does not belong to the product."),
