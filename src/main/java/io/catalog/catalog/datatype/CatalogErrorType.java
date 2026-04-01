@@ -62,6 +62,29 @@ public enum CatalogErrorType {
     PRODUCT_TYPE_IN_USE("CAT_409_055", "Product type in use", "The product type is currently in use and cannot be modified."),
     PRODUCT_TYPE_MISMATCH("CAT_400_056", "Product type mismatch", "The product type does not match the expected type."),
 
+    // ProductAttributeDefinition
+    ATTRIBUTE_DEFINITION_NOT_FOUND("CAT_404_067", "Attribute definition not found", "The product attribute definition was not found."),
+    ATTRIBUTE_DEFINITION_INACTIVE("CAT_403_067", "Attribute definition inactive", "The product attribute definition is inactive."),
+    ATTRIBUTE_DEFINITION_ALREADY_EXISTS("CAT_400_068", "Attribute definition already exists", "An attribute definition with the same code already exists."),
+    ATTRIBUTE_DEFINITION_IN_USE("CAT_409_069", "Attribute definition in use", "The attribute definition is currently in use and cannot be modified."),
+    ATTRIBUTE_DEFINITION_REQUEST_REQUIRED("CAT_400_070", "Attribute definition request required", "The attribute definition request body is required."),
+    ATTRIBUTE_DEFINITION_REQUEST_INVALID("CAT_400_071", "Attribute definition request invalid", "The attribute definition request is invalid."),
+
+    // ProductAttributeDefinition - Field Validation
+    ATTRIBUTE_DEFINITION_CODE_REQUIRED("CAT_400_072", "Attribute definition code required", "The attribute definition code is required."),
+    ATTRIBUTE_DEFINITION_CODE_TOO_LONG("CAT_400_073", "Attribute definition code too long", "The attribute definition code must not exceed 50 characters."),
+    ATTRIBUTE_DEFINITION_CODE_FORMAT_INVALID("CAT_400_074", "Attribute definition code format invalid", "The attribute definition code must contain only alphanumeric characters, hyphens, or underscores."),
+    ATTRIBUTE_DEFINITION_NAME_REQUIRED("CAT_400_075", "Attribute definition name required", "The attribute definition name is required."),
+    ATTRIBUTE_DEFINITION_NAME_TOO_LONG("CAT_400_076", "Attribute definition name too long", "The attribute definition name must not exceed 100 characters."),
+    ATTRIBUTE_DEFINITION_DESCRIPTION_TOO_LONG("CAT_400_077", "Attribute definition description too long", "The attribute definition description must not exceed 255 characters."),
+    ATTRIBUTE_DEFINITION_DATA_TYPE_REQUIRED("CAT_400_078", "Attribute definition data type required", "The attribute data type is required."),
+    ATTRIBUTE_DEFINITION_DATA_TYPE_INVALID("CAT_400_079", "Attribute definition data type invalid", "The provided attribute data type is not valid."),
+    ATTRIBUTE_DEFINITION_APPLIES_TO_REQUIRED("CAT_400_080", "Attribute definition applies to required", "The attribute scope (applies to) is required."),
+    ATTRIBUTE_DEFINITION_APPLIES_TO_INVALID("CAT_400_081", "Attribute definition applies to invalid", "The provided attribute scope is not valid."),
+    ATTRIBUTE_DEFINITION_STATUS_INVALID("CAT_400_082", "Attribute definition status invalid", "The provided attribute definition status is not valid."),
+    ATTRIBUTE_DEFINITION_PRODUCT_TYPE_REQUIRED("CAT_400_083", "Attribute definition product type required", "The product type ID is required for the attribute definition."),
+    ATTRIBUTE_DEFINITION_MISMATCH("CAT_400_084", "Attribute definition mismatch", "The attribute definition does not belong to the specified product type."),
+
     // Product Type - Field Validation
     PRODUCT_TYPE_NAME_REQUIRED("CAT_400_057", "Product type name required", "The product type name is required."),
     PRODUCT_TYPE_NAME_TOO_LONG("CAT_400_058", "Product type name too long", "The product type name must not exceed 100 characters."),
