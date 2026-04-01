@@ -160,6 +160,28 @@ public enum CatalogErrorType {
     OFFER_PRICE_NEGATIVE("CAT_400_166", "Offer price negative", "The offer price must be a positive value."),
 
     // -------------------------------------------------
+    // ProductAttributeValue
+    // -------------------------------------------------
+    ATTRIBUTE_VALUE_NOT_FOUND("CAT_404_170", "Attribute value not found", "The product attribute value was not found."),
+    ATTRIBUTE_VALUE_ALREADY_EXISTS("CAT_400_171", "Attribute value already exists", "An attribute value already exists for this scope and definition."),
+    ATTRIBUTE_VALUE_REQUEST_REQUIRED("CAT_400_172", "Attribute value request required", "The attribute value request body is required."),
+    ATTRIBUTE_VALUE_REQUEST_INVALID("CAT_400_173", "Attribute value request invalid", "The attribute value request is invalid."),
+    ATTRIBUTE_VALUE_SCOPE_MISMATCH("CAT_400_174", "Attribute value scope mismatch", "The attribute value scope does not match the attribute definition scope."),
+
+    // ProductAttributeValue - Field Validation
+    ATTRIBUTE_VALUE_DEFINITION_ID_REQUIRED("CAT_400_175", "Attribute value definition ID required", "The attribute definition ID is required."),
+    ATTRIBUTE_VALUE_SCOPE_TYPE_REQUIRED("CAT_400_176", "Attribute value scope type required", "The attribute value scope type is required."),
+    ATTRIBUTE_VALUE_SCOPE_TYPE_INVALID("CAT_400_177", "Attribute value scope type invalid", "The provided attribute value scope type is not valid."),
+    ATTRIBUTE_VALUE_PRODUCT_ID_REQUIRED("CAT_400_178", "Attribute value product ID required", "The product ID is required for a PRODUCT scoped attribute value."),
+    ATTRIBUTE_VALUE_VARIANT_ID_REQUIRED("CAT_400_179", "Attribute value variant ID required", "The variant ID is required for a VARIANT scoped attribute value."),
+    ATTRIBUTE_VALUE_OFFER_ID_REQUIRED("CAT_400_180", "Attribute value offer ID required", "The offer ID is required for an OFFER scoped attribute value."),
+    ATTRIBUTE_VALUE_MISSING("CAT_400_181", "Attribute value missing", "At least one value field must be provided."),
+    ATTRIBUTE_VALUE_STRING_TOO_LONG("CAT_400_182", "Attribute value string too long", "The string value must not exceed 500 characters."),
+    ATTRIBUTE_VALUE_JSON_INVALID("CAT_400_183", "Attribute value JSON invalid", "The JSON value is not valid JSON."),
+    ATTRIBUTE_VALUE_EFFECTIVE_RANGE_INVALID("CAT_400_184", "Attribute value effective range invalid", "The attribute value effective date range is invalid."),
+    ATTRIBUTE_VALUE_TYPE_MISMATCH("CAT_400_185", "Attribute value type mismatch", "The provided value type does not match the attribute definition data type."),
+
+    // -------------------------------------------------
     // Currency / Pricing
     // -------------------------------------------------
     INVALID_CURRENCY("CAT_400_200", "Invalid currency", "The currency is invalid."),
