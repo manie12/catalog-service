@@ -30,7 +30,7 @@ public class OfferServiceImpl implements OfferService {
 
     @Override
     public Mono<OfferResponse> createOffer(String requestId, OfferCreateRequest request) {
-        if (request == null) return Mono.error(CatalogException.of(CatalogErrorType.OFFER_CRUD_REQUEST_REQUIRED));
+        if (request == null) return Mono.error(CatalogException.of(CatalogErrorType.OFFER_REQUEST_REQUIRED));
         String code = sharedUtils.normalizeCode(request.getCode());
         return validator.ensureUniqueCode(code, null)
                 .then(Mono.defer(() -> reactiveTx.required(() -> repository.save(toNew(request, code)))))
@@ -42,7 +42,7 @@ public class OfferServiceImpl implements OfferService {
 
     @Override
     public Mono<OfferResponse> updateOffer(String requestId, UUID id, OfferUpdateRequest request) {
-        if (request == null) return Mono.error(CatalogException.of(CatalogErrorType.OFFER_CRUD_REQUEST_REQUIRED));
+        if (request == null) return Mono.error(CatalogException.of(CatalogErrorType.OFFER_REQUEST_REQUIRED));
         return validator.load(id)
                 .flatMap(e -> Mono.defer(() -> reactiveTx.required(() -> repository.save(applyUpdates(e, request)))))
                 .map(this::toResponse)

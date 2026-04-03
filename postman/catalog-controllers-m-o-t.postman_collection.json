@@ -1,0 +1,723 @@
+{
+  "info": {
+    "name": "Catalog API - Controllers M, O, T (Full)",
+    "_postman_id": "catalog-m-o-t-full",
+    "description": "All POST / PUT / GET endpoints for: MarketSegmentController, OfferController, TaxClassController, TaxRuleController",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl",          "value": "http://localhost:9093",                 "type": "string" },
+    { "key": "marketSegmentId",  "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "offerId",          "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "taxClassId",       "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "taxRuleId",        "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "productId",        "value": "7aaa3570-0b96-4155-939c-cfeba1e3d10c", "type": "string" },
+    { "key": "museumProductId",  "value": "3f9a2cea-1605-4224-87f6-fb62b3ff7eb3", "type": "string" },
+    { "key": "variantId",        "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "channelId",        "value": "REPLACE_AFTER_CREATE",                 "type": "string" }
+  ],
+  "item": [
+
+    {
+      "name": "1. MarketSegment  /api/v1/market-segments",
+      "item": [
+        {
+          "name": "POST - Create RESIDENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ms-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-001\",\n  \"code\": \"RESIDENT\",\n  \"name\": \"Resident\",\n  \"description\": \"Local residents\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create NON_RESIDENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ms-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-002\",\n  \"code\": \"NON_RESIDENT\",\n  \"name\": \"Non-Resident\",\n  \"description\": \"International / non-resident guests\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create CITIZEN",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ms-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-003\",\n  \"code\": \"CITIZEN\",\n  \"name\": \"Citizen\",\n  \"description\": \"Citizens of the country\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 3\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create FOREIGNER",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ms-004" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-004\",\n  \"code\": \"FOREIGNER\",\n  \"name\": \"Foreigner\",\n  \"description\": \"International foreign guests\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 4\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-err-001\",\n  \"name\": \"Segment Without Code\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing name (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-err-002\",\n  \"code\": \"SEGMENT_NO_NAME\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Invalid code format (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-err-003\",\n  \"code\": \"RESIDENT GUEST!!\",\n  \"name\": \"Bad Code Segment\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update name + description",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ms-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments/{{marketSegmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments","{{marketSegmentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-upd-001\",\n  \"name\": \"Resident (Updated)\",\n  \"description\": \"Updated - local residents and long-term permit holders\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Segment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ms-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments/{{marketSegmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments","{{marketSegmentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-upd-002\",\n  \"name\": \"Resident\",\n  \"description\": \"Local residents\",\n  \"status\": \"INACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments/{{marketSegmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments","{{marketSegmentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-upd-err-001\",\n  \"description\": \"Missing name field\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ms-upd-404\",\n  \"name\": \"Non-existent Segment\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-ms-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments/{{marketSegmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments","{{marketSegmentId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-ms-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/market-segments/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","market-segments","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "2. Offer  /api/v1/offers",
+      "item": [
+        {
+          "name": "POST - Create Safari Web Adult Resident offer (KES)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-offer-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers", "host": ["{{baseUrl}}"], "path": ["api","v1","offers"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-001\",\n  \"code\": \"OFFER_SAFARI_WEB_ADULT_RESIDENT\",\n  \"name\": \"Safari Web Adult Resident Offer\",\n  \"productId\": \"{{productId}}\",\n  \"productVariantId\": \"{{variantId}}\",\n  \"channelId\": \"{{channelId}}\",\n  \"marketSegmentId\": \"{{marketSegmentId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"salesStartAt\": \"2026-05-01T00:00:00Z\",\n  \"salesEndAt\": \"2027-12-31T23:59:59Z\",\n  \"usageStartAt\": \"2026-05-01T00:00:00Z\",\n  \"usageEndAt\": \"2027-12-31T23:59:59Z\",\n  \"minQuantity\": 1,\n  \"maxQuantity\": 10,\n  \"currencyCode\": \"KES\",\n  \"priority\": 100,\n  \"notes\": \"Resident adult safari offer via web channel\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create Safari Web Child Resident offer (KES)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-offer-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers", "host": ["{{baseUrl}}"], "path": ["api","v1","offers"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-002\",\n  \"code\": \"OFFER_SAFARI_WEB_CHILD_RESIDENT\",\n  \"name\": \"Safari Web Child Resident Offer\",\n  \"productId\": \"{{productId}}\",\n  \"productVariantId\": \"{{variantId}}\",\n  \"channelId\": \"{{channelId}}\",\n  \"marketSegmentId\": \"{{marketSegmentId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"salesStartAt\": \"2026-05-01T00:00:00Z\",\n  \"salesEndAt\": \"2027-12-31T23:59:59Z\",\n  \"minQuantity\": 1,\n  \"maxQuantity\": 10,\n  \"currencyCode\": \"KES\",\n  \"priority\": 100\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create Museum Web Foreigner Adult offer (USD)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-offer-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers", "host": ["{{baseUrl}}"], "path": ["api","v1","offers"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-003\",\n  \"code\": \"OFFER_MUSEUM_WEB_FOREIGNER_ADULT\",\n  \"name\": \"Museum Web Foreigner Adult Offer\",\n  \"productId\": \"{{museumProductId}}\",\n  \"productVariantId\": \"{{variantId}}\",\n  \"channelId\": \"{{channelId}}\",\n  \"marketSegmentId\": \"{{marketSegmentId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"salesStartAt\": \"2026-05-01T00:00:00Z\",\n  \"salesEndAt\": \"2027-12-31T23:59:59Z\",\n  \"minQuantity\": 1,\n  \"maxQuantity\": 5,\n  \"currencyCode\": \"USD\",\n  \"priority\": 100,\n  \"notes\": \"Foreigner adult museum offer via web channel\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers", "host": ["{{baseUrl}}"], "path": ["api","v1","offers"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-err-001\",\n  \"name\": \"Offer Without Code\",\n  \"productId\": \"{{productId}}\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing productId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers", "host": ["{{baseUrl}}"], "path": ["api","v1","offers"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-err-002\",\n  \"code\": \"OFFER_NO_PRODUCT\",\n  \"name\": \"Offer Without Product ID\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Invalid code format (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers", "host": ["{{baseUrl}}"], "path": ["api","v1","offers"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-err-003\",\n  \"code\": \"OFFER INVALID CODE!!\",\n  \"name\": \"Bad Code Offer\",\n  \"productId\": \"{{productId}}\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update name + sales window",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-offer-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers/{{offerId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","offers","{{offerId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-upd-001\",\n  \"name\": \"Safari Web Adult Resident Offer (Updated)\",\n  \"channelId\": \"{{channelId}}\",\n  \"marketSegmentId\": \"{{marketSegmentId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"salesStartAt\": \"2026-05-01T00:00:00Z\",\n  \"salesEndAt\": \"2028-12-31T23:59:59Z\",\n  \"usageStartAt\": \"2026-05-01T00:00:00Z\",\n  \"usageEndAt\": \"2028-12-31T23:59:59Z\",\n  \"minQuantity\": 1,\n  \"maxQuantity\": 20,\n  \"currencyCode\": \"KES\",\n  \"priority\": 90,\n  \"notes\": \"Extended sales window\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Offer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-offer-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers/{{offerId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","offers","{{offerId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-upd-002\",\n  \"name\": \"Safari Web Adult Resident Offer\",\n  \"status\": \"INACTIVE\",\n  \"isActive\": false,\n  \"isSellable\": false,\n  \"currencyCode\": \"KES\",\n  \"priority\": 100\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers/{{offerId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","offers","{{offerId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-upd-err-001\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","offers","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-offer-upd-404\",\n  \"name\": \"Non-existent Offer\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-offer-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers/{{offerId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","offers","{{offerId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-offer-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/offers/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","offers","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "3. TaxClass  /api/v1/tax-classes",
+      "item": [
+        {
+          "name": "POST - Create TOURISM_STANDARD",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tc-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-001\",\n  \"code\": \"TOURISM_STANDARD\",\n  \"name\": \"Tourism Standard Rated\",\n  \"description\": \"Standard tax treatment for tourism experiences\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create CULTURAL_ADMISSION_STANDARD",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tc-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-002\",\n  \"code\": \"CULTURAL_ADMISSION_STANDARD\",\n  \"name\": \"Cultural Admission Standard\",\n  \"description\": \"Tax class for cultural / museum admissions\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-err-001\",\n  \"name\": \"Tax Class Without Code\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing name (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-err-002\",\n  \"code\": \"TC_NO_NAME\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Invalid code format (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-err-003\",\n  \"code\": \"TOURISM TAX!!\",\n  \"name\": \"Bad Code Tax Class\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update name + description",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tc-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes/{{taxClassId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes","{{taxClassId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-upd-001\",\n  \"name\": \"Tourism Standard Rated (Updated)\",\n  \"description\": \"Updated - standard tax treatment for all tourism experiences including safari\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate TaxClass",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tc-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes/{{taxClassId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes","{{taxClassId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-upd-002\",\n  \"name\": \"Tourism Standard Rated\",\n  \"description\": \"Standard tax treatment for tourism experiences\",\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes/{{taxClassId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes","{{taxClassId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-upd-err-001\",\n  \"description\": \"Missing name field\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tc-upd-404\",\n  \"name\": \"Non-existent Tax Class\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-tc-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes/{{taxClassId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes","{{taxClassId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-tc-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-classes/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-classes","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "4. TaxRule  /api/v1/tax-rules",
+      "item": [
+        {
+          "name": "POST - Create KE Tourism Standard 16% EXCLUSIVE",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tr-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-001\",\n  \"code\": \"KE_TOURISM_STANDARD_16\",\n  \"name\": \"Kenya Tourism Standard 16%\",\n  \"taxClassId\": \"{{taxClassId}}\",\n  \"countryCode\": \"KE\",\n  \"taxRate\": 16.0000,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"priority\": 100,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create KE Cultural Admission 16% EXCLUSIVE",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tr-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-002\",\n  \"code\": \"KE_CULTURAL_ADMISSION_16\",\n  \"name\": \"Kenya Cultural Admission 16%\",\n  \"taxClassId\": \"{{taxClassId}}\",\n  \"countryCode\": \"KE\",\n  \"taxRate\": 16.0000,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"priority\": 100,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create KE Nairobi region rule 8% INCLUSIVE",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tr-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-003\",\n  \"code\": \"KE_NAIROBI_COUNTY_8\",\n  \"name\": \"Kenya Nairobi County 8%\",\n  \"taxClassId\": \"{{taxClassId}}\",\n  \"countryCode\": \"KE\",\n  \"regionCode\": \"NAIROBI\",\n  \"taxRate\": 8.0000,\n  \"applicationMode\": \"INCLUSIVE\",\n  \"channelId\": \"{{channelId}}\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"effectiveTo\": \"2027-12-31T23:59:59Z\",\n  \"priority\": 200,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing taxClassId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-err-001\",\n  \"code\": \"KE_NO_CLASS\",\n  \"name\": \"Rule Without Tax Class\",\n  \"countryCode\": \"KE\",\n  \"taxRate\": 16.00,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing countryCode (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-err-002\",\n  \"code\": \"RULE_NO_COUNTRY\",\n  \"name\": \"Rule Without Country\",\n  \"taxClassId\": \"{{taxClassId}}\",\n  \"taxRate\": 16.00,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing applicationMode (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-err-003\",\n  \"code\": \"RULE_NO_MODE\",\n  \"name\": \"Rule Without Application Mode\",\n  \"taxClassId\": \"{{taxClassId}}\",\n  \"countryCode\": \"KE\",\n  \"taxRate\": 16.00,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - taxRate out of range >100 (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-err-004\",\n  \"code\": \"KE_INVALID_RATE\",\n  \"name\": \"Rule With Invalid Rate\",\n  \"taxClassId\": \"{{taxClassId}}\",\n  \"countryCode\": \"KE\",\n  \"taxRate\": 150.00,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update taxRate + region",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tr-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules/{{taxRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules","{{taxRuleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-upd-001\",\n  \"name\": \"Kenya Tourism Standard 16% (Updated)\",\n  \"taxClassId\": \"{{taxClassId}}\",\n  \"taxRate\": 16.0000,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"effectiveTo\": \"2028-12-31T23:59:59Z\",\n  \"priority\": 100,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate TaxRule",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-tr-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules/{{taxRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules","{{taxRuleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-upd-002\",\n  \"name\": \"Kenya Tourism Standard 16%\",\n  \"taxClassId\": \"{{taxClassId}}\",\n  \"taxRate\": 16.0000,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"priority\": 100,\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules/{{taxRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules","{{taxRuleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-upd-err-001\",\n  \"taxRate\": 16.00,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-tr-upd-404\",\n  \"name\": \"Non-existent Tax Rule\",\n  \"taxRate\": 16.00,\n  \"applicationMode\": \"EXCLUSIVE\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-tr-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules/{{taxRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules","{{taxRuleId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-tr-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/tax-rules/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","tax-rules","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    }
+
+  ]
+}

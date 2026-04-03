@@ -1,0 +1,1130 @@
+{
+  "info": {
+    "name": "Catalog API - Controllers A to E (Full)",
+    "_postman_id": "catalog-a-to-e-full",
+    "description": "All POST / PUT / GET endpoints for: AvailabilityPolicyController, BundleController, BundleItemController, CatalogController, ChannelController, CountryJurisdictionController, EligibilityRuleController",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl",               "value": "http://localhost:9093",                "type": "string" },
+    { "key": "availabilityPolicyId",  "value": "REPLACE_AFTER_CREATE",                "type": "string" },
+    { "key": "bundleId",              "value": "REPLACE_AFTER_CREATE",                "type": "string" },
+    { "key": "bundleItemId",          "value": "REPLACE_AFTER_CREATE",                "type": "string" },
+    { "key": "channelId",             "value": "REPLACE_AFTER_CREATE",                "type": "string" },
+    { "key": "countryJurisdictionId", "value": "REPLACE_AFTER_CREATE",                "type": "string" },
+    { "key": "eligibilityRuleId",     "value": "REPLACE_AFTER_CREATE",                "type": "string" },
+    { "key": "bundleProductId",       "value": "7aaa3570-0b96-4155-939c-cfeba1e3d10c","type": "string" },
+    { "key": "childProductId",        "value": "3f9a2cea-1605-4224-87f6-fb62b3ff7eb3","type": "string" },
+    { "key": "tenantId",              "value": "REPLACE_WITH_VALID_TENANT_UUID",       "type": "string" }
+  ],
+  "item": [
+
+    {
+      "name": "1. AvailabilityPolicy  /api/v1/availability-policies",
+      "item": [
+
+        {
+          "name": "POST - Create ALWAYS_AVAILABLE (Safari)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ap-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-001\",\n  \"code\": \"AP_SAFARI_ALWAYS\",\n  \"name\": \"Safari Always Available Policy\",\n  \"availabilityMode\": \"ALWAYS_AVAILABLE\",\n  \"description\": \"Safari product is always available for sale\",\n  \"sourceDomain\": \"CATALOG\",\n  \"sourceReference\": \"SAFARI_DEPARTURE_SLOTS\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Create DATE_WINDOW_ONLY (Museum)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ap-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-002\",\n  \"code\": \"AP_MUSEUM_DATE_WINDOW\",\n  \"name\": \"Museum Date Window Availability\",\n  \"availabilityMode\": \"DATE_WINDOW_ONLY\",\n  \"description\": \"Museum admission is sellable within configured sale and usage windows\",\n  \"sourceDomain\": \"CATALOG\",\n  \"sourceReference\": \"DATE_WINDOW\",\n  \"saleStartAt\": \"2026-05-01T00:00:00Z\",\n  \"saleEndAt\": \"2027-12-31T23:59:59Z\",\n  \"usageStartAt\": \"2026-05-01T00:00:00Z\",\n  \"usageEndAt\": \"2027-12-31T23:59:59Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Create SCHEDULE_DRIVEN",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ap-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-003\",\n  \"code\": \"AP_SAFARI_SCHEDULE\",\n  \"name\": \"Safari Schedule Driven Availability\",\n  \"availabilityMode\": \"SCHEDULE_DRIVEN\",\n  \"description\": \"Availability is controlled by downstream schedule and seat capacity\",\n  \"sourceDomain\": \"BOOKING\",\n  \"sourceReference\": \"SAFARI_DEPARTURE_SLOTS\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing Code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-err-001\",\n  \"name\": \"Policy Without Code\",\n  \"availabilityMode\": \"ALWAYS_AVAILABLE\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing availabilityMode (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-err-002\",\n  \"code\": \"AP_NO_MODE\",\n  \"name\": \"Policy Without Mode\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Update Policy (rename + change mode)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ap-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies/{{availabilityPolicyId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies","{{availabilityPolicyId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-upd-001\",\n  \"name\": \"Safari Always Available Policy (Updated)\",\n  \"availabilityMode\": \"ALWAYS_AVAILABLE\",\n  \"description\": \"Updated description for safari availability policy\",\n  \"sourceDomain\": \"CATALOG\",\n  \"sourceReference\": \"SAFARI_DEPARTURE_SLOTS\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Update Policy with sale window",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ap-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies/{{availabilityPolicyId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies","{{availabilityPolicyId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-upd-002\",\n  \"name\": \"Museum Date Window (Extended)\",\n  \"availabilityMode\": \"DATE_WINDOW_ONLY\",\n  \"description\": \"Extended sale window for museum season\",\n  \"sourceDomain\": \"CATALOG\",\n  \"sourceReference\": \"DATE_WINDOW\",\n  \"saleStartAt\": \"2026-05-01T00:00:00Z\",\n  \"saleEndAt\": \"2028-12-31T23:59:59Z\",\n  \"usageStartAt\": \"2026-05-01T00:00:00Z\",\n  \"usageEndAt\": \"2028-12-31T23:59:59Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Deactivate Policy",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ap-upd-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies/{{availabilityPolicyId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies","{{availabilityPolicyId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-upd-003\",\n  \"name\": \"Deactivated Policy\",\n  \"availabilityMode\": \"ALWAYS_AVAILABLE\",\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies/{{availabilityPolicyId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies","{{availabilityPolicyId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-upd-err-001\",\n  \"availabilityMode\": \"ALWAYS_AVAILABLE\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ap-upd-404\",\n  \"name\": \"Non-existent Policy\",\n  \"availabilityMode\": \"ALWAYS_AVAILABLE\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-ap-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies/{{availabilityPolicyId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies","{{availabilityPolicyId}}"] }
+          }
+        },
+
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-ap-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/availability-policies/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","availability-policies","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+
+      ]
+    },
+
+    {
+      "name": "2. Bundle  /api/v1/bundles",
+      "item": [
+
+        {
+          "name": "POST - Create Safari Bundle",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-bundle-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundles", "host": ["{{baseUrl}}"], "path": ["api","v1","bundles"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bundle-001\",\n  \"bundleProductId\": \"{{bundleProductId}}\",\n  \"pricingStrategy\": \"BUNDLE_PRICE\",\n  \"fulfillmentStrategy\": \"EXPLODE_TO_COMPONENTS\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Create Museum Bundle",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-bundle-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundles", "host": ["{{baseUrl}}"], "path": ["api","v1","bundles"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bundle-002\",\n  \"bundleProductId\": \"{{childProductId}}\",\n  \"pricingStrategy\": \"BUNDLE_PRICE\",\n  \"fulfillmentStrategy\": \"EXPLODE_TO_COMPONENTS\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing bundleProductId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundles", "host": ["{{baseUrl}}"], "path": ["api","v1","bundles"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bundle-err-001\",\n  \"pricingStrategy\": \"BUNDLE_PRICE\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Update pricingStrategy",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-bundle-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundles/{{bundleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","bundles","{{bundleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bundle-upd-001\",\n  \"pricingStrategy\": \"COMPONENT_PRICE\",\n  \"fulfillmentStrategy\": \"EXPLODE_TO_COMPONENTS\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Deactivate Bundle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-bundle-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundles/{{bundleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","bundles","{{bundleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bundle-upd-002\",\n  \"pricingStrategy\": \"BUNDLE_PRICE\",\n  \"fulfillmentStrategy\": \"EXPLODE_TO_COMPONENTS\",\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundles/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","bundles","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bundle-upd-404\",\n  \"pricingStrategy\": \"BUNDLE_PRICE\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-bundle-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundles/{{bundleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","bundles","{{bundleId}}"] }
+          }
+        },
+
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-bundle-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundles/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","bundles","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+
+      ]
+    },
+
+    {
+      "name": "3. BundleItem  /api/v1/bundle-items",
+      "item": [
+
+        {
+          "name": "POST - Create REQUIRED item (qty 2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-bi-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-001\",\n  \"bundleId\": \"{{bundleId}}\",\n  \"childProductId\": \"{{childProductId}}\",\n  \"childVariantId\": null,\n  \"itemMode\": \"REQUIRED\",\n  \"quantity\": 2.000,\n  \"sortOrder\": 1,\n  \"isPriceIncluded\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Create OPTIONAL item",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-bi-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-002\",\n  \"bundleId\": \"{{bundleId}}\",\n  \"childProductId\": \"{{bundleProductId}}\",\n  \"childVariantId\": null,\n  \"itemMode\": \"OPTIONAL\",\n  \"quantity\": 1.000,\n  \"sortOrder\": 2,\n  \"isPriceIncluded\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing bundleId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-err-001\",\n  \"childProductId\": \"{{childProductId}}\",\n  \"itemMode\": \"REQUIRED\",\n  \"quantity\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing childProductId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-err-002\",\n  \"bundleId\": \"{{bundleId}}\",\n  \"itemMode\": \"REQUIRED\",\n  \"quantity\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing itemMode (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-err-003\",\n  \"bundleId\": \"{{bundleId}}\",\n  \"childProductId\": \"{{childProductId}}\",\n  \"quantity\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Zero quantity (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-err-004\",\n  \"bundleId\": \"{{bundleId}}\",\n  \"childProductId\": \"{{childProductId}}\",\n  \"itemMode\": \"REQUIRED\",\n  \"quantity\": 0\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Update quantity + sortOrder",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-bi-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items/{{bundleItemId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items","{{bundleItemId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-upd-001\",\n  \"itemMode\": \"REQUIRED\",\n  \"quantity\": 3.000,\n  \"sortOrder\": 1,\n  \"isPriceIncluded\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Change to OPTIONAL",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-bi-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items/{{bundleItemId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items","{{bundleItemId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-upd-002\",\n  \"itemMode\": \"OPTIONAL\",\n  \"quantity\": 1.000,\n  \"sortOrder\": 2,\n  \"isPriceIncluded\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-bi-upd-404\",\n  \"itemMode\": \"REQUIRED\",\n  \"quantity\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-bi-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items/{{bundleItemId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items","{{bundleItemId}}"] }
+          }
+        },
+
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-bi-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/bundle-items/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","bundle-items","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+
+      ]
+    },
+
+    {
+      "name": "4. Catalog  /api/v1/catalog",
+      "item": [
+
+        {
+          "name": "POST - Safari Full Payload (product + variant + offer + price + tax + availability + eligibility + content + media)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-cat-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/catalog", "host": ["{{baseUrl}}"], "path": ["api","v1","catalog"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cat-001\",\n  \"tenantId\": \"{{tenantId}}\",\n  \"channelCode\": \"WEB\",\n  \"countryCode\": \"KE\",\n  \"regionCode\": \"NAIROBI\",\n  \"cityCode\": \"NAIROBI_CBD\",\n  \"product\": {\n    \"code\": \"SAFARI_MARA_HALF_DAY\",\n    \"name\": \"Maasai Mara Half-Day Safari\",\n    \"productTypeCode\": \"SCHEDULED_EXPERIENCE\",\n    \"status\": \"ACTIVE\",\n    \"isActive\": true,\n    \"isSellable\": true,\n    \"isBundle\": false,\n    \"isVariantOnly\": false,\n    \"ownerDomain\": \"CATALOG\",\n    \"fulfillmentMode\": \"SCHEDULED\"\n  },\n  \"variant\": {\n    \"code\": \"SAFARI_MARA_HALF_DAY_ADULT_RESIDENT\",\n    \"name\": \"Adult Resident\",\n    \"status\": \"ACTIVE\",\n    \"isDefault\": true,\n    \"isActive\": true\n  },\n  \"offer\": {\n    \"code\": \"OFFER_SAFARI_WEB_ADULT_RESIDENT\",\n    \"name\": \"Safari Web Adult Resident Offer\",\n    \"marketSegmentCode\": \"RESIDENT\",\n    \"status\": \"ACTIVE\",\n    \"isActive\": true,\n    \"isSellable\": true,\n    \"currencyCode\": \"KES\",\n    \"minQuantity\": 1,\n    \"priority\": 100\n  },\n  \"priceList\": {\n    \"code\": \"PL_WEB_RESIDENT_KES\",\n    \"name\": \"Web Resident KES Price List\",\n    \"currencyCode\": \"KES\",\n    \"status\": \"ACTIVE\",\n    \"priority\": 100\n  },\n  \"priceRule\": {\n    \"ruleType\": \"BASE\",\n    \"ruleName\": \"Resident adult safari base price\",\n    \"basePrice\": 8500.00,\n    \"minQuantity\": 1,\n    \"priority\": 100,\n    \"stopFurtherProcessing\": false\n  },\n  \"tax\": {\n    \"taxClassCode\": \"TOURISM_STANDARD\",\n    \"countryCode\": \"KE\",\n    \"taxRate\": 16.00,\n    \"applicationMode\": \"EXCLUSIVE\",\n    \"priority\": 100\n  },\n  \"availability\": {\n    \"policyCode\": \"AP_SAFARI_SCHEDULE\",\n    \"name\": \"Safari Schedule Driven Availability\",\n    \"availabilityMode\": \"SCHEDULE_DRIVEN\",\n    \"sourceDomain\": \"BOOKING\",\n    \"sourceReference\": \"SAFARI_DEPARTURE_SLOTS\",\n    \"status\": \"ACTIVE\"\n  },\n  \"eligibility\": [\n    {\n      \"code\": \"ER_SAFARI_MIN_AGE_5\",\n      \"name\": \"Safari Minimum Age 5\",\n      \"factName\": \"age\",\n      \"operator\": \"GREATER_OR_EQUAL\",\n      \"comparisonValue\": { \"value\": 5 },\n      \"priority\": 100,\n      \"status\": \"ACTIVE\"\n    }\n  ],\n  \"content\": [\n    {\n      \"scopeType\": \"PRODUCT\",\n      \"contentType\": \"DISPLAY\",\n      \"languageCode\": \"en\",\n      \"title\": \"Maasai Mara Half-Day Safari\",\n      \"subtitle\": \"Guided half-day wildlife experience\",\n      \"shortDescription\": \"A guided half-day wildlife safari experience.\",\n      \"longDescription\": \"Enjoy a guided half-day safari in Maasai Mara with professional guides, scenic routes, and wildlife viewing. Ideal for individual travelers, couples, and families.\",\n      \"seoTitle\": \"Maasai Mara Half-Day Safari | Book Online\",\n      \"seoDescription\": \"Book the Maasai Mara half-day safari experience online.\"\n    }\n  ],\n  \"media\": [\n    {\n      \"scopeType\": \"PRODUCT\",\n      \"mediaType\": \"IMAGE\",\n      \"languageCode\": \"en\",\n      \"assetUrl\": \"https://cdn.example.com/products/safari-mara-half-day/main.jpg\",\n      \"altText\": \"Maasai Mara safari jeep in the savannah\",\n      \"title\": \"Main safari image\",\n      \"mimeType\": \"image/jpeg\",\n      \"sortOrder\": 1,\n      \"isPrimary\": true,\n      \"status\": \"ACTIVE\"\n    }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Museum Full Payload (citizen adult)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-cat-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/catalog", "host": ["{{baseUrl}}"], "path": ["api","v1","catalog"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cat-002\",\n  \"tenantId\": \"{{tenantId}}\",\n  \"channelCode\": \"WEB\",\n  \"countryCode\": \"KE\",\n  \"regionCode\": \"NAIROBI\",\n  \"cityCode\": \"NAIROBI_CBD\",\n  \"product\": {\n    \"code\": \"NATIONAL_MUSEUM_ENTRY\",\n    \"name\": \"National Museum Entry\",\n    \"productTypeCode\": \"ADMISSION\",\n    \"status\": \"ACTIVE\",\n    \"isActive\": true,\n    \"isSellable\": true,\n    \"isBundle\": false,\n    \"isVariantOnly\": false,\n    \"ownerDomain\": \"CATALOG\",\n    \"fulfillmentMode\": \"OPEN_ENTRY\"\n  },\n  \"variant\": {\n    \"code\": \"NATIONAL_MUSEUM_ENTRY_CITIZEN_ADULT\",\n    \"name\": \"Citizen Adult\",\n    \"status\": \"ACTIVE\",\n    \"isDefault\": true,\n    \"isActive\": true\n  },\n  \"offer\": {\n    \"code\": \"OFFER_MUSEUM_WEB_CITIZEN_ADULT\",\n    \"name\": \"Museum Web Citizen Adult Offer\",\n    \"marketSegmentCode\": \"CITIZEN\",\n    \"status\": \"ACTIVE\",\n    \"isActive\": true,\n    \"isSellable\": true,\n    \"currencyCode\": \"KES\",\n    \"minQuantity\": 1,\n    \"priority\": 100\n  },\n  \"priceList\": {\n    \"code\": \"PL_MUSEUM_WEB_CITIZEN_KES\",\n    \"name\": \"Museum Web Citizen KES Price List\",\n    \"currencyCode\": \"KES\",\n    \"status\": \"ACTIVE\",\n    \"priority\": 100\n  },\n  \"priceRule\": {\n    \"ruleType\": \"BASE\",\n    \"ruleName\": \"Citizen adult museum admission\",\n    \"basePrice\": 500.00,\n    \"minQuantity\": 1,\n    \"priority\": 100,\n    \"stopFurtherProcessing\": false\n  },\n  \"tax\": {\n    \"taxClassCode\": \"CULTURAL_ADMISSION_STANDARD\",\n    \"countryCode\": \"KE\",\n    \"taxRate\": 16.00,\n    \"applicationMode\": \"EXCLUSIVE\",\n    \"priority\": 100\n  },\n  \"availability\": {\n    \"policyCode\": \"AP_MUSEUM_DATE_WINDOW\",\n    \"name\": \"Museum Date Window Availability\",\n    \"availabilityMode\": \"DATE_WINDOW_ONLY\",\n    \"sourceDomain\": \"CATALOG\",\n    \"sourceReference\": \"DATE_WINDOW\",\n    \"saleStartAt\": \"2026-05-01T00:00:00Z\",\n    \"saleEndAt\": \"2027-12-31T23:59:59Z\",\n    \"status\": \"ACTIVE\"\n  },\n  \"eligibility\": [\n    {\n      \"code\": \"ER_MUSEUM_CHILD_MAX_AGE_12\",\n      \"name\": \"Museum Child Maximum Age 12\",\n      \"factName\": \"age\",\n      \"operator\": \"LESS_OR_EQUAL\",\n      \"comparisonValue\": { \"value\": 12 },\n      \"priority\": 100,\n      \"status\": \"ACTIVE\"\n    }\n  ],\n  \"content\": [\n    {\n      \"scopeType\": \"PRODUCT\",\n      \"contentType\": \"DISPLAY\",\n      \"languageCode\": \"en\",\n      \"title\": \"National Museum Entry\",\n      \"shortDescription\": \"General admission ticket to the National Museum.\",\n      \"longDescription\": \"This admission grants access to the museum galleries during normal operating hours for the date of validity.\",\n      \"seoTitle\": \"National Museum Entry Ticket | Book Online\",\n      \"seoDescription\": \"Book your National Museum entry ticket online.\"\n    }\n  ],\n  \"media\": [\n    {\n      \"scopeType\": \"PRODUCT\",\n      \"mediaType\": \"IMAGE\",\n      \"languageCode\": \"en\",\n      \"assetUrl\": \"https://cdn.example.com/products/national-museum-entry/main.jpg\",\n      \"altText\": \"Exterior of the National Museum\",\n      \"title\": \"National Museum primary image\",\n      \"mimeType\": \"image/jpeg\",\n      \"sortOrder\": 1,\n      \"isPrimary\": true,\n      \"status\": \"ACTIVE\"\n    }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Product only (no variant/offer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-cat-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/catalog", "host": ["{{baseUrl}}"], "path": ["api","v1","catalog"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cat-003\",\n  \"tenantId\": \"{{tenantId}}\",\n  \"channelCode\": \"KIOSK\",\n  \"countryCode\": \"KE\",\n  \"product\": {\n    \"code\": \"SAFARI_MARA_HALF_DAY\",\n    \"name\": \"Maasai Mara Half-Day Safari\",\n    \"productTypeCode\": \"SCHEDULED_EXPERIENCE\",\n    \"status\": \"ACTIVE\",\n    \"isActive\": true,\n    \"isSellable\": true,\n    \"ownerDomain\": \"CATALOG\",\n    \"fulfillmentMode\": \"SCHEDULED\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing tenantId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/catalog", "host": ["{{baseUrl}}"], "path": ["api","v1","catalog"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cat-err-001\",\n  \"channelCode\": \"WEB\",\n  \"countryCode\": \"KE\",\n  \"product\": {\n    \"code\": \"SAFARI_MARA_HALF_DAY\",\n    \"name\": \"Maasai Mara Half-Day Safari\",\n    \"productTypeCode\": \"SCHEDULED_EXPERIENCE\",\n    \"status\": \"ACTIVE\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Invalid channelCode (Not Found)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/catalog", "host": ["{{baseUrl}}"], "path": ["api","v1","catalog"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cat-err-002\",\n  \"tenantId\": \"{{tenantId}}\",\n  \"channelCode\": \"INVALID_CHANNEL_XYZ\",\n  \"countryCode\": \"KE\",\n  \"product\": {\n    \"code\": \"SAFARI_MARA_HALF_DAY\",\n    \"name\": \"Maasai Mara Half-Day Safari\",\n    \"productTypeCode\": \"SCHEDULED_EXPERIENCE\",\n    \"status\": \"ACTIVE\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Invalid countryCode (Not Found)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/catalog", "host": ["{{baseUrl}}"], "path": ["api","v1","catalog"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cat-err-003\",\n  \"tenantId\": \"{{tenantId}}\",\n  \"channelCode\": \"WEB\",\n  \"countryCode\": \"ZZ\",\n  \"product\": {\n    \"code\": \"SAFARI_MARA_HALF_DAY\",\n    \"name\": \"Maasai Mara Half-Day Safari\",\n    \"productTypeCode\": \"SCHEDULED_EXPERIENCE\",\n    \"status\": \"ACTIVE\"\n  }\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+
+      ]
+    },
+
+    {
+      "name": "5. Channel  /api/v1/channels",
+      "item": [
+
+        {
+          "name": "POST - Create WEB",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ch-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels", "host": ["{{baseUrl}}"], "path": ["api","v1","channels"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-001\",\n  \"code\": \"WEB\",\n  \"name\": \"Web Channel\",\n  \"description\": \"Direct online sales channel\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Create KIOSK",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ch-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels", "host": ["{{baseUrl}}"], "path": ["api","v1","channels"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-002\",\n  \"code\": \"KIOSK\",\n  \"name\": \"Kiosk\",\n  \"description\": \"On-site kiosk sales channel\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels", "host": ["{{baseUrl}}"], "path": ["api","v1","channels"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-err-001\",\n  \"name\": \"Channel Without Code\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing name (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels", "host": ["{{baseUrl}}"], "path": ["api","v1","channels"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-err-002\",\n  \"code\": \"WEB\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Invalid code format (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels", "host": ["{{baseUrl}}"], "path": ["api","v1","channels"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-err-003\",\n  \"code\": \"WEB CHANNEL!!\",\n  \"name\": \"Bad Code Channel\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Update name + description",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ch-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels/{{channelId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","channels","{{channelId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-upd-001\",\n  \"name\": \"Web Channel (Updated)\",\n  \"description\": \"Updated - direct online sales channel\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Deactivate Channel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-ch-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels/{{channelId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","channels","{{channelId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-upd-002\",\n  \"name\": \"Web Channel\",\n  \"description\": \"Deactivated channel\",\n  \"status\": \"INACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels/{{channelId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","channels","{{channelId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-upd-err-001\",\n  \"description\": \"Missing name field\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","channels","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-ch-upd-404\",\n  \"name\": \"Non-existent Channel\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-ch-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels/{{channelId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","channels","{{channelId}}"] }
+          }
+        },
+
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-ch-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/channels/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","channels","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+
+      ]
+    },
+
+    {
+      "name": "6. CountryJurisdiction  /api/v1/country-jurisdictions",
+      "item": [
+
+        {
+          "name": "POST - Create KE Nairobi CBD",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-cj-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-001\",\n  \"countryCode\": \"KE\",\n  \"regionCode\": \"NAIROBI\",\n  \"cityCode\": \"NAIROBI_CBD\",\n  \"name\": \"Kenya - Nairobi - CBD\",\n  \"description\": \"Jurisdiction for Nairobi CBD web and resident catalog operations\",\n  \"isEnabled\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Create KE Mombasa Nyali",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-cj-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-002\",\n  \"countryCode\": \"KE\",\n  \"regionCode\": \"MOMBASA\",\n  \"cityCode\": \"NYALI\",\n  \"name\": \"Kenya - Mombasa - Nyali\",\n  \"description\": \"Jurisdiction for Nyali pricing, tax, and availability rules\",\n  \"isEnabled\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Country only (no region/city)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-cj-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-003\",\n  \"countryCode\": \"UG\",\n  \"name\": \"Uganda\",\n  \"description\": \"Top-level Uganda jurisdiction\",\n  \"isEnabled\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing countryCode (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-err-001\",\n  \"name\": \"Jurisdiction Without Country\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing name (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-err-002\",\n  \"countryCode\": \"KE\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Update name + description",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-cj-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions/{{countryJurisdictionId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions","{{countryJurisdictionId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-upd-001\",\n  \"name\": \"Kenya - Nairobi - CBD (Updated)\",\n  \"description\": \"Updated jurisdiction for Nairobi CBD operations\",\n  \"isEnabled\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Disable Jurisdiction",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-cj-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions/{{countryJurisdictionId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions","{{countryJurisdictionId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-upd-002\",\n  \"name\": \"Kenya - Nairobi - CBD\",\n  \"description\": \"Temporarily disabled jurisdiction\",\n  \"isEnabled\": false,\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions/{{countryJurisdictionId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions","{{countryJurisdictionId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-upd-err-001\",\n  \"isEnabled\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-cj-upd-404\",\n  \"name\": \"Non-existent Jurisdiction\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-cj-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions/{{countryJurisdictionId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions","{{countryJurisdictionId}}"] }
+          }
+        },
+
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-cj-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/country-jurisdictions/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","country-jurisdictions","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+
+      ]
+    },
+
+    {
+      "name": "7. EligibilityRule  /api/v1/eligibility-rules",
+      "item": [
+
+        {
+          "name": "POST - Child Max Age 12 (LESS_OR_EQUAL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-er-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-001\",\n  \"code\": \"ER_MUSEUM_CHILD_MAX_AGE_12\",\n  \"name\": \"Museum Child Maximum Age 12\",\n  \"description\": \"Child museum pricing applies where guest age is 12 or below\",\n  \"factName\": \"age\",\n  \"operator\": \"LESS_OR_EQUAL\",\n  \"comparisonValue\": \"{\\\"value\\\": 12}\",\n  \"priority\": 100,\n  \"status\": \"ACTIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Safari Min Age 5 (GREATER_OR_EQUAL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-er-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-002\",\n  \"code\": \"ER_SAFARI_MIN_AGE_5\",\n  \"name\": \"Safari Minimum Age 5\",\n  \"description\": \"Guests must be at least 5 years old\",\n  \"factName\": \"age\",\n  \"operator\": \"GREATER_OR_EQUAL\",\n  \"comparisonValue\": \"{\\\"value\\\": 5}\",\n  \"priority\": 100,\n  \"status\": \"ACTIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Foreigner Segment (EQUALS)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-er-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-003\",\n  \"code\": \"ER_SEGMENT_FOREIGNER\",\n  \"name\": \"Foreigner Segment Rule\",\n  \"description\": \"Applies only to guests with FOREIGNER market segment\",\n  \"factName\": \"marketSegment\",\n  \"operator\": \"EQUALS\",\n  \"comparisonValue\": \"{\\\"value\\\": \\\"FOREIGNER\\\"}\",\n  \"priority\": 100,\n  \"status\": \"ACTIVE\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-err-001\",\n  \"name\": \"Rule Without Code\",\n  \"factName\": \"age\",\n  \"operator\": \"EQUALS\",\n  \"comparisonValue\": \"{\\\"value\\\": 18}\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing operator (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-err-002\",\n  \"code\": \"ER_NO_OPERATOR\",\n  \"name\": \"Rule Without Operator\",\n  \"factName\": \"age\",\n  \"comparisonValue\": \"{\\\"value\\\": 18}\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "POST - Missing factName (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-err-003\",\n  \"code\": \"ER_NO_FACT\",\n  \"name\": \"Rule Without Fact Name\",\n  \"operator\": \"EQUALS\",\n  \"comparisonValue\": \"{\\\"value\\\": 18}\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Update operator + comparisonValue",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-er-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules/{{eligibilityRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules","{{eligibilityRuleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-upd-001\",\n  \"name\": \"Museum Child Maximum Age 14 (Updated)\",\n  \"description\": \"Updated - child pricing applies where guest age is 14 or below\",\n  \"operator\": \"LESS_OR_EQUAL\",\n  \"comparisonValue\": \"{\\\"value\\\": 14}\",\n  \"priority\": 100,\n  \"status\": \"ACTIVE\",\n  \"effectiveFrom\": \"2026-06-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Deactivate Rule",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-er-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules/{{eligibilityRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules","{{eligibilityRuleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-upd-002\",\n  \"name\": \"Museum Child Maximum Age 12\",\n  \"operator\": \"LESS_OR_EQUAL\",\n  \"comparisonValue\": \"{\\\"value\\\": 12}\",\n  \"priority\": 100,\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules/{{eligibilityRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules","{{eligibilityRuleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-upd-err-001\",\n  \"operator\": \"EQUALS\",\n  \"comparisonValue\": \"{\\\"value\\\": 12}\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-er-upd-404\",\n  \"name\": \"Non-existent Rule\",\n  \"operator\": \"EQUALS\",\n  \"comparisonValue\": \"{\\\"value\\\": 12}\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-er-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules/{{eligibilityRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules","{{eligibilityRuleId}}"] }
+          }
+        },
+
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-er-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/eligibility-rules/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","eligibility-rules","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+
+      ]
+    }
+
+  ]
+}

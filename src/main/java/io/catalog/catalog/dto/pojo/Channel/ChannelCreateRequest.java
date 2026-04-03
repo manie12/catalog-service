@@ -5,7 +5,10 @@ import jakarta.validation.constraints.*;
 import lombok.*;
 import java.util.UUID;
 
-@Data @Builder @NoArgsConstructor @AllArgsConstructor
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class ChannelCreateRequest {
     @Size(max = 50) private String requestId;
     @NotBlank @Size(min = 2, max = 50) @Pattern(regexp = "^[a-zA-Z0-9_-]+$") private String code;

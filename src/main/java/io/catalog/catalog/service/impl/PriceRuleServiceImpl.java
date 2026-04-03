@@ -30,7 +30,7 @@ public class PriceRuleServiceImpl implements PriceRuleService {
 
     @Override
     public Mono<PriceRuleResponse> createRule(String requestId, PriceRuleCreateRequest request) {
-        if (request == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_CRUD_REQUEST_REQUIRED));
+        if (request == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_REQUEST_REQUIRED));
         return validator.validatePriceList(request.getPriceListId())
                 .then(Mono.defer(() -> reactiveTx.required(() -> repository.save(toNew(request)))))
                 .map(this::toResponse)
@@ -41,7 +41,7 @@ public class PriceRuleServiceImpl implements PriceRuleService {
 
     @Override
     public Mono<PriceRuleResponse> updateRule(String requestId, UUID id, PriceRuleUpdateRequest request) {
-        if (request == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_CRUD_REQUEST_REQUIRED));
+        if (request == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_REQUEST_REQUIRED));
         return validator.load(id)
                 .flatMap(e -> Mono.defer(() -> reactiveTx.required(() -> repository.save(applyUpdates(e, request)))))
                 .map(this::toResponse)

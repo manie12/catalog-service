@@ -1,0 +1,1450 @@
+{
+  "info": {
+    "name": "Catalog API - Controllers P (Full)",
+    "_postman_id": "catalog-p-full",
+    "description": "All POST / PUT / GET endpoints for: PriceAdjustmentController, PriceListController, PriceRuleController, ProductController, ProductAttributeDefinitionController, ProductAttributeValueController, ProductContentController, ProductEligibilityAssignmentController, ProductTypeController, ProductVariantController",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl",               "value": "http://localhost:9093",                 "type": "string" },
+    { "key": "productTypeId",         "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "productId",             "value": "7aaa3570-0b96-4155-939c-cfeba1e3d10c", "type": "string" },
+    { "key": "museumProductId",       "value": "3f9a2cea-1605-4224-87f6-fb62b3ff7eb3", "type": "string" },
+    { "key": "variantId",             "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "priceListId",           "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "priceRuleId",           "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "priceAdjustmentId",     "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "attrDefinitionId",      "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "attrValueId",           "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "contentId",             "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "eligibilityRuleId",     "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "eligibilityAssignmentId","value": "REPLACE_AFTER_CREATE",                "type": "string" },
+    { "key": "channelId",             "value": "REPLACE_AFTER_CREATE",                 "type": "string" },
+    { "key": "marketSegmentId",       "value": "REPLACE_AFTER_CREATE",                 "type": "string" }
+  ],
+  "item": [
+
+    {
+      "name": "1. PriceAdjustment  /api/v1/price-adjustments",
+      "item": [
+        {
+          "name": "POST - Create DISCOUNT percent (Safari resident adult)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pa-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pa-001\",\n  \"priceRuleId\": \"{{priceRuleId}}\",\n  \"adjustmentType\": \"DISCOUNT\",\n  \"valueType\": \"PERCENT\",\n  \"adjustmentValue\": 10.00,\n  \"adjustmentName\": \"10% resident discount\",\n  \"reasonCode\": \"RESIDENT_LOYALTY\",\n  \"priority\": 100,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"effectiveTo\": \"2027-12-31T23:59:59Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create SURCHARGE fixed amount (Museum foreigner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pa-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pa-002\",\n  \"priceRuleId\": \"{{priceRuleId}}\",\n  \"adjustmentType\": \"SURCHARGE\",\n  \"valueType\": \"FIXED_AMOUNT\",\n  \"adjustmentValue\": 2.00,\n  \"adjustmentName\": \"USD 2 booking fee\",\n  \"reasonCode\": \"BOOKING_FEE\",\n  \"priority\": 200,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing priceRuleId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pa-err-001\",\n  \"adjustmentType\": \"DISCOUNT\",\n  \"valueType\": \"PERCENT\",\n  \"adjustmentValue\": 10.00,\n  \"adjustmentName\": \"10% discount\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing adjustmentType (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pa-err-002\",\n  \"priceRuleId\": \"{{priceRuleId}}\",\n  \"valueType\": \"PERCENT\",\n  \"adjustmentValue\": 10.00,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing valueType (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pa-err-003\",\n  \"priceRuleId\": \"{{priceRuleId}}\",\n  \"adjustmentType\": \"DISCOUNT\",\n  \"adjustmentValue\": 10.00,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update adjustmentValue + name",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pa-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments/{{priceAdjustmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments","{{priceAdjustmentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pa-upd-001\",\n  \"adjustmentType\": \"DISCOUNT\",\n  \"valueType\": \"PERCENT\",\n  \"adjustmentValue\": 15.00,\n  \"adjustmentName\": \"15% resident discount (updated)\",\n  \"reasonCode\": \"RESIDENT_LOYALTY\",\n  \"priority\": 100,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"effectiveTo\": \"2027-12-31T23:59:59Z\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Adjustment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pa-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments/{{priceAdjustmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments","{{priceAdjustmentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pa-upd-002\",\n  \"adjustmentType\": \"DISCOUNT\",\n  \"valueType\": \"PERCENT\",\n  \"adjustmentValue\": 10.00,\n  \"adjustmentName\": \"10% resident discount\",\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pa-upd-404\",\n  \"adjustmentType\": \"DISCOUNT\",\n  \"valueType\": \"PERCENT\",\n  \"adjustmentValue\": 5.00,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pa-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments/{{priceAdjustmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments","{{priceAdjustmentId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pa-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-adjustments/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","price-adjustments","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "2. PriceList  /api/v1/price-lists",
+      "item": [
+        {
+          "name": "POST - Create Web Resident KES",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pl-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pl-001\",\n  \"code\": \"PL_WEB_RESIDENT_KES\",\n  \"name\": \"Web Resident KES Price List\",\n  \"channelId\": \"{{channelId}}\",\n  \"marketSegmentId\": \"{{marketSegmentId}}\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\",\n  \"priority\": 100,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"effectiveTo\": \"2027-12-31T23:59:59Z\",\n  \"notes\": \"Standard resident price list for web channel\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create Web Foreigner USD",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pl-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pl-002\",\n  \"code\": \"PL_WEB_NON_RESIDENT_USD\",\n  \"name\": \"Web Non-Resident USD Price List\",\n  \"channelId\": \"{{channelId}}\",\n  \"marketSegmentId\": \"{{marketSegmentId}}\",\n  \"currencyCode\": \"USD\",\n  \"status\": \"ACTIVE\",\n  \"priority\": 100,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"notes\": \"Non-resident USD price list for web channel\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pl-err-001\",\n  \"name\": \"Price List Without Code\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing currencyCode (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pl-err-002\",\n  \"code\": \"PL_NO_CURRENCY\",\n  \"name\": \"Price List Without Currency\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update name + priority",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pl-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists/{{priceListId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists","{{priceListId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pl-upd-001\",\n  \"name\": \"Web Resident KES Price List (Updated)\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\",\n  \"priority\": 90,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"effectiveTo\": \"2028-12-31T23:59:59Z\",\n  \"notes\": \"Updated priority to 90\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Price List",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pl-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists/{{priceListId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists","{{priceListId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pl-upd-002\",\n  \"name\": \"Web Resident KES Price List\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"INACTIVE\",\n  \"priority\": 100\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Missing name (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists/{{priceListId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists","{{priceListId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pl-upd-err-001\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pl-upd-404\",\n  \"name\": \"Non-existent Price List\",\n  \"currencyCode\": \"KES\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pl-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists/{{priceListId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists","{{priceListId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pl-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-lists/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","price-lists","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "3. PriceRule  /api/v1/price-rules",
+      "item": [
+        {
+          "name": "POST - Create BASE rule (Safari resident adult KES 8500)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pr-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pr-001\",\n  \"priceListId\": \"{{priceListId}}\",\n  \"offerId\": \"{{variantId}}\",\n  \"ruleType\": \"BASE\",\n  \"ruleName\": \"Resident adult safari base price\",\n  \"basePrice\": 8500.00,\n  \"minQuantity\": 1,\n  \"priority\": 100,\n  \"stopFurtherProcessing\": false,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create BASE rule (Museum citizen adult KES 500)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pr-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pr-002\",\n  \"priceListId\": \"{{priceListId}}\",\n  \"productId\": \"{{museumProductId}}\",\n  \"ruleType\": \"BASE\",\n  \"ruleName\": \"Citizen adult museum admission\",\n  \"basePrice\": 500.00,\n  \"minQuantity\": 1,\n  \"priority\": 100,\n  \"stopFurtherProcessing\": false,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create PROMOTIONAL rule with sale window",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pr-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pr-003\",\n  \"priceListId\": \"{{priceListId}}\",\n  \"productId\": \"{{productId}}\",\n  \"ruleType\": \"PROMOTIONAL\",\n  \"ruleName\": \"Early bird safari promo\",\n  \"basePrice\": 7000.00,\n  \"minQuantity\": 1,\n  \"maxQuantity\": 2,\n  \"saleStartAt\": \"2026-05-01T00:00:00Z\",\n  \"saleEndAt\": \"2026-06-30T23:59:59Z\",\n  \"priority\": 50,\n  \"stopFurtherProcessing\": true,\n  \"notes\": \"Early bird promotional price\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing priceListId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pr-err-001\",\n  \"ruleType\": \"BASE\",\n  \"ruleName\": \"Rule without price list\",\n  \"basePrice\": 100.00,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing basePrice (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pr-err-002\",\n  \"priceListId\": \"{{priceListId}}\",\n  \"ruleType\": \"BASE\",\n  \"ruleName\": \"Rule without base price\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update basePrice + priority",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pr-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules/{{priceRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules","{{priceRuleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pr-upd-001\",\n  \"ruleType\": \"BASE\",\n  \"ruleName\": \"Resident adult safari base price (updated)\",\n  \"basePrice\": 9000.00,\n  \"minQuantity\": 1,\n  \"priority\": 100,\n  \"stopFurtherProcessing\": false,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Price Rule",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pr-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules/{{priceRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules","{{priceRuleId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pr-upd-002\",\n  \"ruleType\": \"BASE\",\n  \"ruleName\": \"Resident adult safari base price\",\n  \"basePrice\": 8500.00,\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pr-upd-404\",\n  \"ruleType\": \"BASE\",\n  \"ruleName\": \"Non-existent rule\",\n  \"basePrice\": 100.00,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pr-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules/{{priceRuleId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules","{{priceRuleId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pr-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/price-rules/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","price-rules","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "4. Product  /api/v1/products",
+      "item": [
+        {
+          "name": "POST - Create Safari Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-prod-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products", "host": ["{{baseUrl}}"], "path": ["api","v1","products"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-001\",\n  \"code\": \"SAFARI_MARA_HALF_DAY\",\n  \"name\": \"Maasai Mara Half-Day Safari\",\n  \"productTypeId\": \"{{productTypeId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"isBundle\": false,\n  \"isVariantOnly\": false,\n  \"effectiveFrom\": \"2026-04-01T00:00:00Z\",\n  \"ownerDomain\": \"CATALOG\",\n  \"fulfillmentMode\": \"SCHEDULED\",\n  \"versionNo\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create Museum Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-prod-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products", "host": ["{{baseUrl}}"], "path": ["api","v1","products"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-002\",\n  \"code\": \"NATIONAL_MUSEUM_ENTRY\",\n  \"name\": \"National Museum Entry\",\n  \"productTypeId\": \"{{productTypeId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"isBundle\": false,\n  \"isVariantOnly\": false,\n  \"effectiveFrom\": \"2026-04-01T00:00:00Z\",\n  \"ownerDomain\": \"CATALOG\",\n  \"fulfillmentMode\": \"OPEN_ENTRY\",\n  \"versionNo\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create Sauti Sol Festival Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-prod-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products", "host": ["{{baseUrl}}"], "path": ["api","v1","products"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-003\",\n  \"code\": \"SAUTI_SOL_FESTIVAL\",\n  \"name\": \"Sauti Sol Festival\",\n  \"productTypeId\": \"{{productTypeId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"isBundle\": false,\n  \"isVariantOnly\": false,\n  \"effectiveFrom\": \"2026-04-01T00:00:00Z\",\n  \"effectiveTo\": \"2026-12-31T23:59:59Z\",\n  \"ownerDomain\": \"CATALOG\",\n  \"fulfillmentMode\": \"SCHEDULED\",\n  \"versionNo\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products", "host": ["{{baseUrl}}"], "path": ["api","v1","products"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-err-001\",\n  \"name\": \"Product Without Code\",\n  \"productTypeId\": \"{{productTypeId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"isBundle\": false,\n  \"isVariantOnly\": false,\n  \"effectiveFrom\": \"2026-04-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing productTypeId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products", "host": ["{{baseUrl}}"], "path": ["api","v1","products"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-err-002\",\n  \"code\": \"PROD_NO_TYPE\",\n  \"name\": \"Product Without Type\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"isBundle\": false,\n  \"isVariantOnly\": false,\n  \"effectiveFrom\": \"2026-04-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update name + fulfillmentMode",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-prod-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-upd-001\",\n  \"code\": \"SAFARI_MARA_HALF_DAY\",\n  \"name\": \"Maasai Mara Half-Day Safari (Updated)\",\n  \"productTypeId\": \"{{productTypeId}}\",\n  \"status\": \"ACTIVE\",\n  \"isActive\": true,\n  \"isSellable\": true,\n  \"isBundle\": false,\n  \"isVariantOnly\": false,\n  \"ownerDomain\": \"CATALOG\",\n  \"fulfillmentMode\": \"SCHEDULED\",\n  \"versionNo\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-prod-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-upd-002\",\n  \"code\": \"SAFARI_MARA_HALF_DAY\",\n  \"name\": \"Maasai Mara Half-Day Safari\",\n  \"productTypeId\": \"{{productTypeId}}\",\n  \"status\": \"INACTIVE\",\n  \"isActive\": false,\n  \"isSellable\": false,\n  \"isBundle\": false,\n  \"isVariantOnly\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Missing code (Validation Error)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-upd-err-001\",\n  \"name\": \"Product Without Code\",\n  \"productTypeId\": \"{{productTypeId}}\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-prod-upd-404\",\n  \"code\": \"NON_EXISTENT\",\n  \"name\": \"Non-existent Product\",\n  \"productTypeId\": \"{{productTypeId}}\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID (Safari)",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-prod-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}"] }
+          }
+        },
+        {
+          "name": "GET - by ID (Museum)",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-prod-get-002" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{museumProductId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{museumProductId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-prod-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "5. ProductType  /api/v1/products/types",
+      "item": [
+        {
+          "name": "POST - Create SCHEDULED_EXPERIENCE type",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pt-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pt-001\",\n  \"code\": \"SCHEDULED_EXPERIENCE\",\n  \"name\": \"Scheduled Experience\",\n  \"description\": \"A scheduled time-based experience\",\n  \"requiresVariant\": true,\n  \"supportsBundles\": false,\n  \"supportsPricing\": true,\n  \"supportsTax\": true,\n  \"supportsContent\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create ADMISSION type",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pt-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pt-002\",\n  \"code\": \"ADMISSION\",\n  \"name\": \"Admission\",\n  \"description\": \"General admission / access product\",\n  \"requiresVariant\": true,\n  \"supportsBundles\": false,\n  \"supportsPricing\": true,\n  \"supportsTax\": true,\n  \"supportsContent\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pt-err-001\",\n  \"name\": \"Type Without Code\",\n  \"requiresVariant\": true,\n  \"supportsBundles\": false,\n  \"supportsPricing\": true,\n  \"supportsTax\": true,\n  \"supportsContent\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing requiresVariant (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pt-err-002\",\n  \"code\": \"TYPE_NO_FLAGS\",\n  \"name\": \"Type Without Required Flags\",\n  \"supportsBundles\": false,\n  \"supportsPricing\": true,\n  \"supportsTax\": true,\n  \"supportsContent\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update description + flags",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pt-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types/{{productTypeId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types","{{productTypeId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pt-upd-001\",\n  \"code\": \"SCHEDULED_EXPERIENCE\",\n  \"name\": \"Scheduled Experience (Updated)\",\n  \"description\": \"Updated - a scheduled time-based experience with bundle support\",\n  \"requiresVariant\": true,\n  \"supportsBundles\": true,\n  \"supportsPricing\": true,\n  \"supportsTax\": true,\n  \"supportsContent\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate ProductType",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pt-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types/{{productTypeId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types","{{productTypeId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pt-upd-002\",\n  \"code\": \"SCHEDULED_EXPERIENCE\",\n  \"name\": \"Scheduled Experience\",\n  \"requiresVariant\": true,\n  \"supportsBundles\": false,\n  \"supportsPricing\": true,\n  \"supportsTax\": true,\n  \"supportsContent\": true,\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pt-upd-404\",\n  \"code\": \"NON_EXISTENT\",\n  \"name\": \"Non-existent Type\",\n  \"requiresVariant\": true,\n  \"supportsBundles\": false,\n  \"supportsPricing\": true,\n  \"supportsTax\": true,\n  \"supportsContent\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pt-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types/{{productTypeId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types","{{productTypeId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pt-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/types/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","types","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "6. ProductVariant  /api/v1/products/{productId}/variants",
+      "item": [
+        {
+          "name": "POST - Create Adult Resident variant (Safari)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pv-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}/variants", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}","variants"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pv-001\",\n  \"productId\": \"{{productId}}\",\n  \"code\": \"SAFARI_MARA_HALF_DAY_ADULT_RESIDENT\",\n  \"name\": \"Adult Resident\",\n  \"sku\": \"SAF-MARA-HD-AR\",\n  \"sortOrder\": 1,\n  \"status\": \"ACTIVE\",\n  \"isDefault\": true,\n  \"isActive\": true,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"versionNo\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create Citizen Adult variant (Museum)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pv-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{museumProductId}}/variants", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{museumProductId}}","variants"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pv-002\",\n  \"productId\": \"{{museumProductId}}\",\n  \"code\": \"NATIONAL_MUSEUM_ENTRY_CITIZEN_ADULT\",\n  \"name\": \"Citizen Adult\",\n  \"sku\": \"NME-CIT-AD\",\n  \"sortOrder\": 1,\n  \"status\": \"ACTIVE\",\n  \"isDefault\": true,\n  \"isActive\": true,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"versionNo\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing productId in body (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}/variants", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}","variants"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pv-err-001\",\n  \"code\": \"VARIANT_NO_PRODUCT\",\n  \"name\": \"Variant Without Product ID\",\n  \"status\": \"ACTIVE\",\n  \"isDefault\": false,\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}/variants", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}","variants"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pv-err-002\",\n  \"productId\": \"{{productId}}\",\n  \"name\": \"Variant Without Code\",\n  \"status\": \"ACTIVE\",\n  \"isDefault\": false,\n  \"isActive\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update name + sortOrder",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pv-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}/variants/{{variantId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}","variants","{{variantId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pv-upd-001\",\n  \"code\": \"SAFARI_MARA_HALF_DAY_ADULT_RESIDENT\",\n  \"name\": \"Adult Resident (Updated)\",\n  \"sku\": \"SAF-MARA-HD-AR\",\n  \"sortOrder\": 1,\n  \"status\": \"ACTIVE\",\n  \"isDefault\": true,\n  \"isActive\": true,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"versionNo\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Variant",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pv-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}/variants/{{variantId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}","variants","{{variantId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pv-upd-002\",\n  \"code\": \"SAFARI_MARA_HALF_DAY_ADULT_RESIDENT\",\n  \"name\": \"Adult Resident\",\n  \"sortOrder\": 1,\n  \"status\": \"INACTIVE\",\n  \"isDefault\": false,\n  \"isActive\": false\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}/variants/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}","variants","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pv-upd-404\",\n  \"code\": \"NON_EXISTENT\",\n  \"name\": \"Non-existent Variant\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by productId + variantId",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pv-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}/variants/{{variantId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}","variants","{{variantId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pv-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/{{productId}}/variants/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","{{productId}}","variants","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "7. ProductAttributeDefinition  /api/v1/products/attribute-definitions",
+      "item": [
+        {
+          "name": "POST - Create DURATION_HOURS (DECIMAL, PRODUCT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pad-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pad-001\",\n  \"code\": \"DURATION_HOURS\",\n  \"name\": \"Duration Hours\",\n  \"description\": \"Experience duration in hours\",\n  \"dataType\": \"DECIMAL\",\n  \"appliesTo\": \"PRODUCT\",\n  \"isRequired\": true,\n  \"isFilterable\": true,\n  \"isSearchable\": false,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create ENTRY_TYPE (STRING, PRODUCT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pad-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pad-002\",\n  \"code\": \"ENTRY_TYPE\",\n  \"name\": \"Entry Type\",\n  \"description\": \"Type of entry entitlement\",\n  \"dataType\": \"STRING\",\n  \"appliesTo\": \"PRODUCT\",\n  \"isRequired\": false,\n  \"isFilterable\": true,\n  \"isSearchable\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create PICKUP_INCLUDED (BOOLEAN, VARIANT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pad-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pad-003\",\n  \"code\": \"PICKUP_INCLUDED\",\n  \"name\": \"Pickup Included\",\n  \"description\": \"Whether hotel pickup is included\",\n  \"dataType\": \"BOOLEAN\",\n  \"appliesTo\": \"VARIANT\",\n  \"isRequired\": false,\n  \"isFilterable\": true,\n  \"isSearchable\": false,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing code (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pad-err-001\",\n  \"name\": \"Definition Without Code\",\n  \"dataType\": \"STRING\",\n  \"appliesTo\": \"PRODUCT\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing dataType (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pad-err-002\",\n  \"code\": \"ATTR_NO_TYPE\",\n  \"name\": \"Definition Without DataType\",\n  \"appliesTo\": \"PRODUCT\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update description + filterable flag",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pad-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions/{{attrDefinitionId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions","{{attrDefinitionId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pad-upd-001\",\n  \"code\": \"DURATION_HOURS\",\n  \"name\": \"Duration Hours (Updated)\",\n  \"description\": \"Updated - experience duration in decimal hours\",\n  \"dataType\": \"DECIMAL\",\n  \"appliesTo\": \"PRODUCT\",\n  \"isRequired\": true,\n  \"isFilterable\": true,\n  \"isSearchable\": true,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Definition",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pad-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions/{{attrDefinitionId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions","{{attrDefinitionId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pad-upd-002\",\n  \"code\": \"DURATION_HOURS\",\n  \"name\": \"Duration Hours\",\n  \"dataType\": \"DECIMAL\",\n  \"appliesTo\": \"PRODUCT\",\n  \"isRequired\": false,\n  \"isFilterable\": false,\n  \"isSearchable\": false,\n  \"status\": \"INACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pad-upd-404\",\n  \"code\": \"NON_EXISTENT\",\n  \"name\": \"Non-existent Definition\",\n  \"dataType\": \"STRING\",\n  \"appliesTo\": \"PRODUCT\",\n  \"isRequired\": false,\n  \"isFilterable\": false,\n  \"isSearchable\": false,\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pad-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions/{{attrDefinitionId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions","{{attrDefinitionId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pad-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-definitions/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-definitions","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "8. ProductAttributeValue  /api/v1/products/attribute-values",
+      "item": [
+        {
+          "name": "POST - Create DECIMAL value (DURATION_HOURS = 6.0 for Safari)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pav-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pav-001\",\n  \"attributeDefinitionId\": \"{{attrDefinitionId}}\",\n  \"scopeType\": \"PRODUCT\",\n  \"productId\": \"{{productId}}\",\n  \"valueDecimal\": 6.0,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create BOOLEAN value (PICKUP_INCLUDED = true for Safari)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pav-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pav-002\",\n  \"attributeDefinitionId\": \"{{attrDefinitionId}}\",\n  \"scopeType\": \"PRODUCT\",\n  \"productId\": \"{{productId}}\",\n  \"valueBoolean\": true,\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create STRING value (ENTRY_TYPE for Museum variant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pav-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pav-003\",\n  \"attributeDefinitionId\": \"{{attrDefinitionId}}\",\n  \"scopeType\": \"VARIANT\",\n  \"productVariantId\": \"{{variantId}}\",\n  \"valueString\": \"SAME_DAY_GENERAL_ENTRY\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing attributeDefinitionId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pav-err-001\",\n  \"scopeType\": \"PRODUCT\",\n  \"productId\": \"{{productId}}\",\n  \"valueDecimal\": 6.0\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing scopeType (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pav-err-002\",\n  \"attributeDefinitionId\": \"{{attrDefinitionId}}\",\n  \"productId\": \"{{productId}}\",\n  \"valueDecimal\": 6.0\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update valueDecimal",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pav-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values/{{attrValueId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values","{{attrValueId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pav-upd-001\",\n  \"valueDecimal\": 7.0,\n  \"effectiveFrom\": \"2026-06-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update valueString",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pav-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values/{{attrValueId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values","{{attrValueId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pav-upd-002\",\n  \"valueString\": \"MULTI_DAY_GENERAL_ENTRY\",\n  \"effectiveFrom\": \"2026-06-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pav-upd-404\",\n  \"valueString\": \"updated\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pav-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values/{{attrValueId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values","{{attrValueId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pav-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/attribute-values/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","attribute-values","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "9. ProductContent  /api/v1/products/contents",
+      "item": [
+        {
+          "name": "POST - Create DISPLAY content EN (Safari product)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pc-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pc-001\",\n  \"scopeType\": \"PRODUCT\",\n  \"productId\": \"{{productId}}\",\n  \"contentType\": \"DISPLAY\",\n  \"languageCode\": \"en\",\n  \"title\": \"Maasai Mara Half-Day Safari\",\n  \"subtitle\": \"Guided half-day wildlife experience\",\n  \"shortDescription\": \"A guided half-day wildlife safari experience.\",\n  \"longDescription\": \"Enjoy a guided half-day safari in Maasai Mara with professional guides, scenic routes, and wildlife viewing.\",\n  \"seoTitle\": \"Maasai Mara Half-Day Safari | Book Online\",\n  \"seoDescription\": \"Book the Maasai Mara half-day safari experience online.\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create DISPLAY content EN (Museum product)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pc-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pc-002\",\n  \"scopeType\": \"PRODUCT\",\n  \"productId\": \"{{museumProductId}}\",\n  \"contentType\": \"DISPLAY\",\n  \"languageCode\": \"en\",\n  \"title\": \"National Museum Entry\",\n  \"shortDescription\": \"General admission ticket to the National Museum.\",\n  \"longDescription\": \"This admission grants access to the museum galleries during normal operating hours for the date of validity.\",\n  \"seoTitle\": \"National Museum Entry Ticket | Book Online\",\n  \"seoDescription\": \"Book your National Museum entry ticket online.\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Create SEO content (Safari variant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pc-003" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pc-003\",\n  \"scopeType\": \"VARIANT\",\n  \"productVariantId\": \"{{variantId}}\",\n  \"contentType\": \"SEO\",\n  \"languageCode\": \"en\",\n  \"title\": \"Safari Adult Resident - SEO\",\n  \"seoTitle\": \"Adult Resident Safari Ticket | Maasai Mara\",\n  \"seoDescription\": \"Book adult resident safari tickets for Maasai Mara half-day experience.\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing scopeType (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pc-err-001\",\n  \"productId\": \"{{productId}}\",\n  \"contentType\": \"DISPLAY\",\n  \"languageCode\": \"en\",\n  \"title\": \"Content Without Scope Type\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing title (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pc-err-002\",\n  \"scopeType\": \"PRODUCT\",\n  \"productId\": \"{{productId}}\",\n  \"contentType\": \"DISPLAY\",\n  \"languageCode\": \"en\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update title + shortDescription",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pc-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents/{{contentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents","{{contentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pc-upd-001\",\n  \"contentType\": \"DISPLAY\",\n  \"languageCode\": \"en\",\n  \"title\": \"Maasai Mara Half-Day Safari (Updated)\",\n  \"subtitle\": \"Updated guided half-day wildlife experience\",\n  \"shortDescription\": \"Updated - a guided half-day wildlife safari experience with transport.\",\n  \"longDescription\": \"Enjoy a guided half-day safari in Maasai Mara with professional guides, scenic routes, and wildlife viewing.\",\n  \"seoTitle\": \"Maasai Mara Half-Day Safari | Book Online\",\n  \"seoDescription\": \"Book the Maasai Mara half-day safari experience online.\",\n  \"status\": \"ACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Deactivate Content",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pc-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents/{{contentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents","{{contentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pc-upd-002\",\n  \"contentType\": \"DISPLAY\",\n  \"languageCode\": \"en\",\n  \"title\": \"Maasai Mara Half-Day Safari\",\n  \"status\": \"INACTIVE\",\n  \"sortOrder\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pc-upd-404\",\n  \"contentType\": \"DISPLAY\",\n  \"languageCode\": \"en\",\n  \"title\": \"Non-existent Content\",\n  \"status\": \"ACTIVE\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pc-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents/{{contentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents","{{contentId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pc-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/contents/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","contents","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    },
+
+    {
+      "name": "10. ProductEligibilityAssignment  /api/v1/products/eligibility-assignments",
+      "item": [
+        {
+          "name": "POST - Assign rule to PRODUCT scope (Safari min age)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pea-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pea-001\",\n  \"scopeType\": \"PRODUCT\",\n  \"productId\": \"{{productId}}\",\n  \"eligibilityRuleId\": \"{{eligibilityRuleId}}\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Assign rule to VARIANT scope (Museum child max age)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pea-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pea-002\",\n  \"scopeType\": \"VARIANT\",\n  \"productVariantId\": \"{{variantId}}\",\n  \"eligibilityRuleId\": \"{{eligibilityRuleId}}\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing scopeType (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pea-err-001\",\n  \"productId\": \"{{productId}}\",\n  \"eligibilityRuleId\": \"{{eligibilityRuleId}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "POST - Missing eligibilityRuleId (Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pea-err-002\",\n  \"scopeType\": \"PRODUCT\",\n  \"productId\": \"{{productId}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Update effectiveTo (extend window)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pea-upd-001" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments/{{eligibilityAssignmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments","{{eligibilityAssignmentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pea-upd-001\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"effectiveTo\": \"2028-12-31T23:59:59Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Set effectiveTo to expire assignment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "X-Request-Id", "value": "req-pea-upd-002" }
+            ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments/{{eligibilityAssignmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments","{{eligibilityAssignmentId}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pea-upd-002\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\",\n  \"effectiveTo\": \"2026-12-31T23:59:59Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "PUT - Not Found",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments","00000000-0000-0000-0000-000000000999"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"requestId\": \"req-pea-upd-404\",\n  \"effectiveFrom\": \"2026-05-01T00:00:00Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "GET - by ID",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pea-get-001" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments/{{eligibilityAssignmentId}}", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments","{{eligibilityAssignmentId}}"] }
+          }
+        },
+        {
+          "name": "GET - Not Found",
+          "request": {
+            "method": "GET",
+            "header": [ { "key": "Accept", "value": "application/json" }, { "key": "X-Request-Id", "value": "req-pea-get-404" } ],
+            "url": { "raw": "{{baseUrl}}/api/v1/products/eligibility-assignments/00000000-0000-0000-0000-000000000999", "host": ["{{baseUrl}}"], "path": ["api","v1","products","eligibility-assignments","00000000-0000-0000-0000-000000000999"] }
+          }
+        }
+      ]
+    }
+
+  ]
+}

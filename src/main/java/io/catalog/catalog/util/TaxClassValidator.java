@@ -24,8 +24,8 @@ public class TaxClassValidator {
     }
 
     public Mono<TaxClassEntity> load(UUID id) {
-        if (id == null) return Mono.error(CatalogException.of(CatalogErrorType.TAX_CLASS_CRUD_NOT_FOUND));
-        return repository.findById(id).switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.TAX_CLASS_CRUD_NOT_FOUND)));
+        if (id == null) return Mono.error(CatalogException.of(CatalogErrorType.TAX_CLASS_NOT_FOUND));
+        return repository.findById(id).switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.TAX_CLASS_NOT_FOUND)));
     }
 
     public String resolveRequestId(String header, String payload) {

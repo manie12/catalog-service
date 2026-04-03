@@ -13,7 +13,11 @@ import io.catalog.catalog.service.ProductVariantService;
 import io.catalog.catalog.util.ProductValidators;
 import io.catalog.catalog.util.ProductVariantValidator;
 import io.catalog.catalog.util.SharedUtils;
+import io.r2dbc.spi.Parameters;
+import io.r2dbc.spi.R2dbcType;
+import io.r2dbc.spi.Row;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.r2dbc.core.DatabaseClient;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
@@ -30,17 +34,20 @@ public class ProductVariantImpl implements ProductVariantService {
     private final ReactiveTx reactiveTx;
     private final ProductVariantValidator productVariantValidator;
     private final ProductValidators productValidators;
+    private final DatabaseClient db;
 
     public ProductVariantImpl(SharedUtils sharedUtils,
                               ProductVariantRepository productVariantRepository,
                               ReactiveTx reactiveTx,
                               ProductVariantValidator productVariantValidator,
-                              ProductValidators productValidators) {
+                              ProductValidators productValidators,
+                              DatabaseClient db) {
         this.sharedUtils = sharedUtils;
         this.productVariantRepository = productVariantRepository;
         this.reactiveTx = reactiveTx;
         this.productVariantValidator = productVariantValidator;
         this.productValidators = productValidators;
+        this.db = db;
     }
 
     @Override
@@ -50,11 +57,13 @@ public class ProductVariantImpl implements ProductVariantService {
         }
 
         String normalizedCode = sharedUtils.normalizeCode(request.getCode());
+        OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
+        RecordStatus status = request.getStatus() != null ? request.getStatus() : RecordStatus.ACTIVE;
+
         return productValidators.loadProduct(productId)
                 .then(productVariantValidator.ensureUniqueCode(normalizedCode, null))
                 .then(Mono.defer(() -> reactiveTx.required(() ->
-                        productVariantRepository.save(toNewEntity(request, productId, normalizedCode))
-                )))
+                        insertVariant(request, productId, normalizedCode, status, now))))
                 .map(this::toResponse)
                 .doOnSubscribe(s -> log.info("[createVariant] Start requestId={} productId={} code={}",
                         requestId, productId, normalizedCode))
@@ -64,19 +73,53 @@ public class ProductVariantImpl implements ProductVariantService {
                         requestId, productId, normalizedCode, ex.getMessage(), ex));
     }
 
+    private Mono<ProductVariantEntity> insertVariant(ProductVariantCreateRequest r, UUID productId,
+                                                     String code, RecordStatus status, OffsetDateTime now) {
+        return db.sql("""
+                INSERT INTO product_variants
+                    (product_id, code, name, sku, sort_order, status,
+                     is_default, is_active, effective_from, effective_to,
+                     version_no, created_at, updated_at)
+                VALUES
+                    (:productId, :code, :name, :sku, :sortOrder,
+                     CAST(:status AS record_status),
+                     :isDefault, :isActive, :effectiveFrom, :effectiveTo,
+                     :versionNo, :createdAt, :updatedAt)
+                RETURNING *
+                """)
+                .bind("productId", productId)
+                .bind("code", code)
+                .bind("name", sharedUtils.normalizeText(r.getName()))
+                .bind("sku", nvl(sharedUtils.normalizeText(r.getSku())))
+                .bind("sortOrder", r.getSortOrder() != null ? r.getSortOrder() : 0)
+                .bind("status", status.name())
+                .bind("isDefault", sharedUtils.defaultBoolean(r.getIsDefault(), false))
+                .bind("isActive", sharedUtils.defaultBoolean(r.getIsActive(), true))
+                .bind("effectiveFrom", r.getEffectiveFrom() != null
+                        ? r.getEffectiveFrom() : Parameters.inOut(R2dbcType.TIMESTAMP_WITH_TIME_ZONE))
+                .bind("effectiveTo", r.getEffectiveTo() != null
+                        ? r.getEffectiveTo() : Parameters.inOut(R2dbcType.TIMESTAMP_WITH_TIME_ZONE))
+                .bind("versionNo", r.getVersionNo() != null ? r.getVersionNo() : 1)
+                .bind("createdAt", now)
+                .bind("updatedAt", now)
+                .map((row, meta) -> mapRow(row))
+                .one();
+    }
+
     @Override
-    public Mono<ProductVariantResponse> updateVariant(String requestId, UUID productId, UUID variantId, ProductVariantUpdateRequest request) {
+    public Mono<ProductVariantResponse> updateVariant(String requestId, UUID productId, UUID variantId,
+                                                      ProductVariantUpdateRequest request) {
         if (request == null) {
             return Mono.error(CatalogException.of(CatalogErrorType.PRODUCT_REQUEST_INVALID));
         }
 
         String normalizedCode = sharedUtils.normalizeCode(request.getCode());
+
         return productValidators.loadProduct(productId)
                 .then(productVariantValidator.loadVariantByProduct(variantId, productId))
                 .flatMap(existing -> productVariantValidator.ensureUniqueCode(normalizedCode, variantId)
                         .then(Mono.defer(() -> reactiveTx.required(() ->
-                                productVariantRepository.save(applyUpdates(existing, request, normalizedCode))
-                        )))
+                                updateVariant(existing, request, normalizedCode))))
                 )
                 .map(this::toResponse)
                 .doOnSubscribe(s -> log.info("[updateVariant] Start requestId={} productId={} variantId={} code={}",
@@ -85,6 +128,45 @@ public class ProductVariantImpl implements ProductVariantService {
                         requestId, resp != null ? resp.getId() : null, resp != null ? resp.getCode() : null))
                 .doOnError(ex -> log.error("[updateVariant] Failed requestId={} productId={} variantId={} error={}",
                         requestId, productId, variantId, ex.getMessage(), ex));
+    }
+
+    private Mono<ProductVariantEntity> updateVariant(ProductVariantEntity existing,
+                                                     ProductVariantUpdateRequest r, String code) {
+        OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
+        RecordStatus status = r.getStatus() != null ? r.getStatus() : existing.getStatus();
+
+        return db.sql("""
+                UPDATE product_variants
+                SET code           = :code,
+                    name           = :name,
+                    sku            = :sku,
+                    sort_order     = :sortOrder,
+                    status         = CAST(:status AS record_status),
+                    is_default     = :isDefault,
+                    is_active      = :isActive,
+                    effective_from = :effectiveFrom,
+                    effective_to   = :effectiveTo,
+                    version_no     = :versionNo,
+                    updated_at     = :updatedAt
+                WHERE id = :id
+                RETURNING *
+                """)
+                .bind("code", code)
+                .bind("name", nvl(sharedUtils.normalizeText(r.getName()), existing.getName()))
+                .bind("sku", nvl(sharedUtils.normalizeText(r.getSku())))
+                .bind("sortOrder", r.getSortOrder() != null ? r.getSortOrder() : existing.getSortOrder())
+                .bind("status", status.name())
+                .bind("isDefault", sharedUtils.defaultBoolean(r.getIsDefault(), existing.getIsDefault()))
+                .bind("isActive", sharedUtils.defaultBoolean(r.getIsActive(), existing.getIsActive()))
+                .bind("effectiveFrom", r.getEffectiveFrom() != null
+                        ? r.getEffectiveFrom() : Parameters.inOut(R2dbcType.TIMESTAMP_WITH_TIME_ZONE))
+                .bind("effectiveTo", r.getEffectiveTo() != null
+                        ? r.getEffectiveTo() : Parameters.inOut(R2dbcType.TIMESTAMP_WITH_TIME_ZONE))
+                .bind("versionNo", r.getVersionNo() != null ? r.getVersionNo() : existing.getVersionNo())
+                .bind("updatedAt", now)
+                .bind("id", existing.getId())
+                .map((row, meta) -> mapRow(row))
+                .one();
     }
 
     @Override
@@ -101,44 +183,26 @@ public class ProductVariantImpl implements ProductVariantService {
     }
 
     // ---------------------------------------------------------
-    // Mappers
+    // Helpers
     // ---------------------------------------------------------
 
-    private ProductVariantEntity toNewEntity(ProductVariantCreateRequest request, UUID productId, String normalizedCode) {
-        OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
+    private ProductVariantEntity mapRow(Row row) {
         return ProductVariantEntity.builder()
-                .productId(productId)
-                .code(normalizedCode)
-                .name(sharedUtils.normalizeText(request.getName()))
-                .sku(sharedUtils.normalizeText(request.getSku()))
-                .sortOrder(request.getSortOrder() != null ? request.getSortOrder() : 0)
-                .status(request.getStatus() != null ? request.getStatus() : RecordStatus.ACTIVE)
-                .isDefault(sharedUtils.defaultBoolean(request.getIsDefault(), false))
-                .isActive(sharedUtils.defaultBoolean(request.getIsActive(), true))
-                .effectiveFrom(request.getEffectiveFrom())
-                .effectiveTo(request.getEffectiveTo())
-                .versionNo(request.getVersionNo() != null ? request.getVersionNo() : 1)
-                .createdAt(now)
-                .updatedAt(now)
+                .id(row.get("id", UUID.class))
+                .productId(row.get("product_id", UUID.class))
+                .code(row.get("code", String.class))
+                .name(row.get("name", String.class))
+                .sku(row.get("sku", String.class))
+                .sortOrder(row.get("sort_order", Integer.class))
+                .status(RecordStatus.valueOf(row.get("status", String.class)))
+                .isDefault(row.get("is_default", Boolean.class))
+                .isActive(row.get("is_active", Boolean.class))
+                .effectiveFrom(row.get("effective_from", OffsetDateTime.class))
+                .effectiveTo(row.get("effective_to", OffsetDateTime.class))
+                .versionNo(row.get("version_no", Integer.class))
+                .createdAt(row.get("created_at", OffsetDateTime.class))
+                .updatedAt(row.get("updated_at", OffsetDateTime.class))
                 .build();
-    }
-
-    private ProductVariantEntity applyUpdates(ProductVariantEntity entity,
-                                              ProductVariantUpdateRequest request,
-                                              String normalizedCode) {
-        OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
-        entity.setCode(normalizedCode);
-        entity.setName(sharedUtils.normalizeText(request.getName()));
-        entity.setSku(sharedUtils.normalizeText(request.getSku()));
-        entity.setSortOrder(request.getSortOrder() != null ? request.getSortOrder() : entity.getSortOrder());
-        if (request.getStatus() != null) entity.setStatus(request.getStatus());
-        entity.setIsDefault(sharedUtils.defaultBoolean(request.getIsDefault(), entity.getIsDefault()));
-        entity.setIsActive(sharedUtils.defaultBoolean(request.getIsActive(), entity.getIsActive()));
-        entity.setEffectiveFrom(request.getEffectiveFrom());
-        entity.setEffectiveTo(request.getEffectiveTo());
-        entity.setVersionNo(request.getVersionNo() != null ? request.getVersionNo() : entity.getVersionNo());
-        entity.setUpdatedAt(now);
-        return entity;
     }
 
     private ProductVariantResponse toResponse(ProductVariantEntity entity) {
@@ -158,5 +222,13 @@ public class ProductVariantImpl implements ProductVariantService {
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
                 .build();
+    }
+
+    private String nvl(String value) {
+        return value != null ? value : "";
+    }
+
+    private String nvl(String value, String fallback) {
+        return value != null ? value : fallback;
     }
 }

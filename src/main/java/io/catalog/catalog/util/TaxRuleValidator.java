@@ -28,12 +28,12 @@ public class TaxRuleValidator {
     public Mono<Void> validateTaxClass(UUID taxClassId) {
         if (taxClassId == null) return Mono.error(CatalogException.of(CatalogErrorType.TAX_RULE_TAX_CLASS_ID_REQUIRED));
         return taxClassRepository.findById(taxClassId)
-                .switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.TAX_CLASS_CRUD_NOT_FOUND))).then();
+                .switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.TAX_CLASS_NOT_FOUND))).then();
     }
 
     public Mono<TaxRuleEntity> load(UUID id) {
-        if (id == null) return Mono.error(CatalogException.of(CatalogErrorType.TAX_RULE_CRUD_NOT_FOUND));
-        return repository.findById(id).switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.TAX_RULE_CRUD_NOT_FOUND)));
+        if (id == null) return Mono.error(CatalogException.of(CatalogErrorType.TAX_RULE_NOT_FOUND));
+        return repository.findById(id).switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.TAX_RULE_NOT_FOUND)));
     }
 
     public String resolveRequestId(String header, String payload) {

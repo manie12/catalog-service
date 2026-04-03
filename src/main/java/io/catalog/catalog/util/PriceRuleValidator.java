@@ -18,14 +18,14 @@ public class PriceRuleValidator {
     private final PriceListRepository priceListRepository;
 
     public Mono<Void> validatePriceList(UUID priceListId) {
-        if (priceListId == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_CRUD_PRICE_LIST_ID_REQUIRED));
+        if (priceListId == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_PRICE_LIST_ID_REQUIRED));
         return priceListRepository.findById(priceListId)
                 .switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.PRICE_LIST_NOT_FOUND))).then();
     }
 
     public Mono<PriceRuleEntity> load(UUID id) {
-        if (id == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_CRUD_NOT_FOUND));
-        return repository.findById(id).switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_CRUD_NOT_FOUND)));
+        if (id == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_NOT_FOUND));
+        return repository.findById(id).switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_NOT_FOUND)));
     }
 
     public String resolveRequestId(String header, String payload) {

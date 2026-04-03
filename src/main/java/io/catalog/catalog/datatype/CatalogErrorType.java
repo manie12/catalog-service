@@ -5,7 +5,7 @@ import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Expanded Ticketing business error catalog (50+).
+ * Catalog business error catalog.
  * <p>
  * Conventions:
  * - code: stable external/business code (string)
@@ -27,8 +27,8 @@ public enum CatalogErrorType {
     // -------------------------------------------------
     INVALID_REQUEST("CAT_400_001", "Invalid request", "The request is invalid."),
     INTERNAL_ERROR("CAT_500_001", "Internal error", "An internal error occurred."),
-    VALIDATION_ERROR("400", "Validation error", "Validation failed"),
-    GENERIC_ERROR("500", "Generic error", "Something went wrong"),
+    VALIDATION_ERROR("CAT_400_002", "Validation error", "Validation failed."),
+    GENERIC_ERROR("CAT_500_002", "Generic error", "Something went wrong."),
 
     // -------------------------------------------------
     // Tenant
@@ -37,18 +37,45 @@ public enum CatalogErrorType {
     TENANT_INACTIVE("CAT_403_001", "Tenant inactive", "The tenant is inactive."),
 
     // -------------------------------------------------
-    // Channel
-    // -------------------------------------------------
-    CHANNEL_NOT_FOUND("CAT_404_010", "Channel not found", "The channel was not found."),
-    CHANNEL_INACTIVE("CAT_403_010", "Channel inactive", "The channel is inactive."),
-    INVALID_CHANNEL("CAT_400_010", "Invalid channel", "The channel is invalid."),
-
-    // -------------------------------------------------
     // Jurisdiction
     // -------------------------------------------------
     JURISDICTION_NOT_SUPPORTED("CAT_404_020", "Jurisdiction not supported", "The jurisdiction is not supported."),
     JURISDICTION_DISABLED("CAT_403_020", "Jurisdiction disabled", "The jurisdiction is disabled."),
 
+    // -------------------------------------------------
+    // Channel
+    // -------------------------------------------------
+    CHANNEL_NOT_FOUND("CAT_404_560", "Channel not found", "The channel was not found."),
+    CHANNEL_ALREADY_EXISTS("CAT_400_561", "Channel already exists", "A channel with the same code already exists."),
+    CHANNEL_REQUEST_REQUIRED("CAT_400_562", "Channel request required", "The channel request body is required."),
+    CHANNEL_REQUEST_INVALID("CAT_400_563", "Channel request invalid", "The channel request is invalid."),
+    CHANNEL_INACTIVE("CAT_403_564", "Channel inactive", "The channel is inactive."),
+    INVALID_CHANNEL("CAT_400_567", "Invalid channel", "The channel is invalid."),
+    CHANNEL_CODE_REQUIRED("CAT_400_564", "Channel code required", "The channel code is required."),
+    CHANNEL_CODE_FORMAT_INVALID("CAT_400_565", "Channel code format invalid", "The channel code must contain only alphanumeric characters, hyphens, or underscores."),
+    CHANNEL_NAME_REQUIRED("CAT_400_566", "Channel name required", "The channel name is required."),
+
+    // -------------------------------------------------
+    // CountryJurisdiction
+    // -------------------------------------------------
+    COUNTRY_JURISDICTION_NOT_FOUND("CAT_404_570", "Country jurisdiction not found", "The country jurisdiction was not found."),
+    COUNTRY_JURISDICTION_ALREADY_EXISTS("CAT_400_571", "Country jurisdiction already exists", "A country jurisdiction with the same country code already exists."),
+    COUNTRY_JURISDICTION_REQUEST_REQUIRED("CAT_400_572", "Country jurisdiction request required", "The country jurisdiction request body is required."),
+    COUNTRY_JURISDICTION_REQUEST_INVALID("CAT_400_573", "Country jurisdiction request invalid", "The country jurisdiction request is invalid."),
+    COUNTRY_JURISDICTION_CODE_REQUIRED("CAT_400_574", "Country code required", "The country code is required."),
+    COUNTRY_JURISDICTION_CODE_TOO_LONG("CAT_400_575", "Country code too long", "The country code must not exceed 10 characters."),
+    COUNTRY_JURISDICTION_NAME_REQUIRED("CAT_400_576", "Country jurisdiction name required", "The country jurisdiction name is required."),
+
+    // -------------------------------------------------
+    // MarketSegment
+    // -------------------------------------------------
+    MARKET_SEGMENT_NOT_FOUND("CAT_404_590", "Market segment not found", "The market segment was not found."),
+    MARKET_SEGMENT_ALREADY_EXISTS("CAT_400_591", "Market segment already exists", "A market segment with the same code already exists."),
+    MARKET_SEGMENT_REQUEST_REQUIRED("CAT_400_592", "Market segment request required", "The market segment request body is required."),
+    MARKET_SEGMENT_REQUEST_INVALID("CAT_400_593", "Market segment request invalid", "The market segment request is invalid."),
+    MARKET_SEGMENT_CODE_REQUIRED("CAT_400_594", "Market segment code required", "The market segment code is required."),
+    MARKET_SEGMENT_CODE_FORMAT_INVALID("CAT_400_595", "Market segment code format invalid", "The market segment code must contain only alphanumeric characters, hyphens, or underscores."),
+    MARKET_SEGMENT_NAME_REQUIRED("CAT_400_596", "Market segment name required", "The market segment name is required."),
 
     // -------------------------------------------------
     // Product Type
@@ -62,7 +89,21 @@ public enum CatalogErrorType {
     PRODUCT_TYPE_IN_USE("CAT_409_055", "Product type in use", "The product type is currently in use and cannot be modified."),
     PRODUCT_TYPE_MISMATCH("CAT_400_056", "Product type mismatch", "The product type does not match the expected type."),
 
+    // Product Type - Field Validation
+    PRODUCT_TYPE_NAME_REQUIRED("CAT_400_057", "Product type name required", "The product type name is required."),
+    PRODUCT_TYPE_NAME_TOO_LONG("CAT_400_058", "Product type name too long", "The product type name must not exceed 100 characters."),
+    PRODUCT_TYPE_CODE_REQUIRED("CAT_400_059", "Product type code required", "The product type code is required."),
+    PRODUCT_TYPE_CODE_TOO_LONG("CAT_400_060", "Product type code too long", "The product type code must not exceed 50 characters."),
+    PRODUCT_TYPE_CODE_FORMAT_INVALID("CAT_400_061", "Product type code format invalid", "The product type code must contain only alphanumeric characters, hyphens, or underscores."),
+    PRODUCT_TYPE_DESCRIPTION_TOO_LONG("CAT_400_062", "Product type description too long", "The product type description must not exceed 255 characters."),
+    PRODUCT_TYPE_STATUS_INVALID("CAT_400_063", "Product type status invalid", "The provided product type status is not valid."),
+    PRODUCT_TYPE_SCOPE_INVALID("CAT_400_064", "Product type scope invalid", "The provided product type scope is not valid."),
+    PRODUCT_TYPE_DUPLICATE_ATTRIBUTE("CAT_400_065", "Product type duplicate attribute", "Duplicate attribute found in the product type definition."),
+    PRODUCT_TYPE_ATTRIBUTE_REQUIRED("CAT_400_066", "Product type attribute required", "One or more required attributes are missing from the product type."),
+
+    // -------------------------------------------------
     // ProductAttributeDefinition
+    // -------------------------------------------------
     ATTRIBUTE_DEFINITION_NOT_FOUND("CAT_404_067", "Attribute definition not found", "The product attribute definition was not found."),
     ATTRIBUTE_DEFINITION_INACTIVE("CAT_403_067", "Attribute definition inactive", "The product attribute definition is inactive."),
     ATTRIBUTE_DEFINITION_ALREADY_EXISTS("CAT_400_068", "Attribute definition already exists", "An attribute definition with the same code already exists."),
@@ -85,20 +126,8 @@ public enum CatalogErrorType {
     ATTRIBUTE_DEFINITION_PRODUCT_TYPE_REQUIRED("CAT_400_083", "Attribute definition product type required", "The product type ID is required for the attribute definition."),
     ATTRIBUTE_DEFINITION_MISMATCH("CAT_400_084", "Attribute definition mismatch", "The attribute definition does not belong to the specified product type."),
 
-    // Product Type - Field Validation
-    PRODUCT_TYPE_NAME_REQUIRED("CAT_400_057", "Product type name required", "The product type name is required."),
-    PRODUCT_TYPE_NAME_TOO_LONG("CAT_400_058", "Product type name too long", "The product type name must not exceed 100 characters."),
-    PRODUCT_TYPE_CODE_REQUIRED("CAT_400_059", "Product type code required", "The product type code is required."),
-    PRODUCT_TYPE_CODE_TOO_LONG("CAT_400_060", "Product type code too long", "The product type code must not exceed 50 characters."),
-    PRODUCT_TYPE_CODE_FORMAT_INVALID("CAT_400_061", "Product type code format invalid", "The product type code must contain only alphanumeric characters, hyphens, or underscores."),
-    PRODUCT_TYPE_DESCRIPTION_TOO_LONG("CAT_400_062", "Product type description too long", "The product type description must not exceed 255 characters."),
-    PRODUCT_TYPE_STATUS_INVALID("CAT_400_063", "Product type status invalid", "The provided product type status is not valid."),
-    PRODUCT_TYPE_SCOPE_INVALID("CAT_400_064", "Product type scope invalid", "The provided product type scope is not valid."),
-    PRODUCT_TYPE_DUPLICATE_ATTRIBUTE("CAT_400_065", "Product type duplicate attribute", "Duplicate attribute found in the product type definition."),
-    PRODUCT_TYPE_ATTRIBUTE_REQUIRED("CAT_400_066", "Product type attribute required", "One or more required attributes are missing from the product type."),
-
     // -------------------------------------------------
-    // Product / Variant / Offer
+    // Product
     // -------------------------------------------------
     PRODUCT_NOT_FOUND("CAT_404_100", "Product not found", "The product was not found."),
     PRODUCT_INACTIVE("CAT_403_100", "Product inactive", "The product is inactive."),
@@ -124,6 +153,9 @@ public enum CatalogErrorType {
     PRODUCT_VERSION_INVALID("CAT_400_118", "Product version invalid", "The product version number is invalid."),
     PRODUCT_PARENT_CIRCULAR_REF("CAT_400_119", "Product circular reference", "A product cannot reference itself as a parent."),
 
+    // -------------------------------------------------
+    // ProductVariant
+    // -------------------------------------------------
     PRODUCT_VARIANT_NOT_FOUND("CAT_404_130", "Product variant not found", "The product variant was not found."),
     PRODUCT_VARIANT_MISMATCH("CAT_400_131", "Product variant mismatch", "The product variant does not belong to the product."),
     PRODUCT_VARIANT_INACTIVE("CAT_403_132", "Product variant inactive", "The product variant is inactive."),
@@ -139,18 +171,23 @@ public enum CatalogErrorType {
     PRODUCT_VARIANT_EFFECTIVE_RANGE_INVALID("CAT_400_140", "Variant effective range invalid", "The variant effective date range is invalid."),
     PRODUCT_VARIANT_PRODUCT_ID_REQUIRED("CAT_400_141", "Variant product ID required", "The product ID is required for the variant."),
 
+    // -------------------------------------------------
+    // Offer
+    // -------------------------------------------------
+    OFFER_REQUEST_REQUIRED("CAT_400_149", "Offer request required", "The offer request body is required."),
+    OFFER_REQUEST_INVALID("CAT_400_148", "Offer request invalid", "The offer request is invalid."),
     OFFER_NOT_FOUND("CAT_404_150", "Offer not found", "The offer was not found."),
     OFFER_PRODUCT_MISMATCH("CAT_400_151", "Offer product mismatch", "The offer does not belong to the selected product."),
     OFFER_VARIANT_MISMATCH("CAT_400_152", "Offer variant mismatch", "The offer does not belong to the selected variant."),
     OFFER_INACTIVE("CAT_403_153", "Offer inactive", "The offer is inactive."),
     OFFER_OUTSIDE_SALES_WINDOW("CAT_403_154", "Offer outside sales window", "The offer is outside its sales window."),
+    OFFER_ALREADY_EXISTS("CAT_400_159", "Offer already exists", "An offer with the same code already exists."),
 
     // Offer - Field Validation
     OFFER_NAME_REQUIRED("CAT_400_155", "Offer name required", "The offer name is required."),
     OFFER_CODE_REQUIRED("CAT_400_156", "Offer code required", "The offer code is required."),
     OFFER_CODE_TOO_LONG("CAT_400_157", "Offer code too long", "The offer code must not exceed 50 characters."),
     OFFER_CODE_FORMAT_INVALID("CAT_400_158", "Offer code format invalid", "The offer code must contain only alphanumeric characters, hyphens, or underscores."),
-    OFFER_ALREADY_EXISTS("CAT_400_159", "Offer already exists", "An offer with the same code already exists."),
     OFFER_STATUS_INVALID("CAT_400_160", "Offer status invalid", "The provided offer status is not valid."),
     OFFER_SALES_FROM_INVALID("CAT_400_161", "Offer sales from invalid", "The sales from date is invalid."),
     OFFER_SALES_TO_INVALID("CAT_400_162", "Offer sales to invalid", "The sales to date must be after the sales from date."),
@@ -196,9 +233,9 @@ public enum CatalogErrorType {
     PRODUCT_CONTENT_PRODUCT_ID_REQUIRED("CAT_400_197", "Product content product ID required", "The product ID is required for PRODUCT scoped content."),
     PRODUCT_CONTENT_VARIANT_ID_REQUIRED("CAT_400_198", "Product content variant ID required", "The variant ID is required for VARIANT scoped content."),
     PRODUCT_CONTENT_OFFER_ID_REQUIRED("CAT_400_199", "Product content offer ID required", "The offer ID is required for OFFER scoped content."),
-    PRODUCT_CONTENT_TYPE_REQUIRED("CAT_400_200", "Product content type required", "The content type is required."),
-    PRODUCT_CONTENT_TYPE_INVALID("CAT_400_201", "Product content type invalid", "The provided content type is not valid."),
-    PRODUCT_CONTENT_LANGUAGE_REQUIRED("CAT_400_202", "Product content language required", "The language code is required."),
+    PRODUCT_CONTENT_TYPE_REQUIRED("CAT_400_213", "Product content type required", "The content type is required."),
+    PRODUCT_CONTENT_TYPE_INVALID("CAT_400_214", "Product content type invalid", "The provided content type is not valid."),
+    PRODUCT_CONTENT_LANGUAGE_REQUIRED("CAT_400_215", "Product content language required", "The language code is required."),
     PRODUCT_CONTENT_LANGUAGE_TOO_LONG("CAT_400_203", "Product content language too long", "The language code must not exceed 10 characters."),
     PRODUCT_CONTENT_TITLE_REQUIRED("CAT_400_204", "Product content title required", "The content title is required."),
     PRODUCT_CONTENT_TITLE_TOO_LONG("CAT_400_205", "Product content title too long", "The content title must not exceed 255 characters."),
@@ -211,38 +248,8 @@ public enum CatalogErrorType {
     PRODUCT_CONTENT_EFFECTIVE_RANGE_INVALID("CAT_400_212", "Product content effective range invalid", "The product content effective date range is invalid."),
 
     // -------------------------------------------------
-    // Currency / Pricing
-    // -------------------------------------------------
-    INVALID_CURRENCY("CAT_400_200", "Invalid currency", "The currency is invalid."),
-    CURRENCY_MISMATCH("CAT_400_201", "Currency mismatch", "The requested currency does not match the offer currency."),
-    PRICE_LIST_CURRENCY_MISMATCH("CAT_400_202", "Price list currency mismatch", "The requested currency does not match the price list currency."),
-
-    PRICE_RULE_NOT_FOUND("CAT_404_210", "Price rule not found", "No applicable price rule was found."),
-    PRICE_RULE_INACTIVE("CAT_403_211", "Price rule inactive", "The price rule is inactive."),
-    PRICE_RULE_OUTSIDE_WINDOW("CAT_403_212", "Price rule outside window", "The price rule is outside its active window."),
-
-    // -------------------------------------------------
-    // Tax
-    // -------------------------------------------------
-    TAX_ASSIGNMENT_NOT_FOUND("CAT_404_300", "Tax assignment not found", "No tax assignment was found."),
-    TAX_CLASS_NOT_FOUND("CAT_404_301", "Tax class not found", "The tax class was not found."),
-    TAX_RULE_NOT_FOUND("CAT_404_302", "Tax rule not found", "No applicable tax rule was found."),
-
-    // -------------------------------------------------
-    // Availability
-    // -------------------------------------------------
-    AVAILABILITY_ASSIGNMENT_NOT_FOUND("CAT_404_400", "Availability assignment not found", "No availability assignment was found."),
-    AVAILABILITY_POLICY_NOT_FOUND("CAT_404_401", "Availability policy not found", "The availability policy was not found."),
-    AVAILABILITY_POLICY_INACTIVE("CAT_403_402", "Availability policy inactive", "The availability policy is inactive."),
-    AVAILABILITY_OUTSIDE_WINDOW("CAT_403_403", "Availability outside window", "The item is outside its availability window."),
-
-    // -------------------------------------------------
-    // Eligibility
-    // -------------------------------------------------
-    ELIGIBILITY_RULE_FAILED("CAT_403_500", "Eligibility rule failed", "The eligibility rule failed."),
-    ELIGIBILITY_FAILED("CAT_403_501", "Eligibility failed", "The item is not eligible for this request."),
-
     // ProductEligibilityAssignment
+    // -------------------------------------------------
     ELIGIBILITY_ASSIGNMENT_NOT_FOUND("CAT_404_510", "Eligibility assignment not found", "The product eligibility assignment was not found."),
     ELIGIBILITY_ASSIGNMENT_ALREADY_EXISTS("CAT_400_511", "Eligibility assignment already exists", "An eligibility assignment already exists for this scope and rule."),
     ELIGIBILITY_ASSIGNMENT_REQUEST_REQUIRED("CAT_400_512", "Eligibility assignment request required", "The eligibility assignment request body is required."),
@@ -260,9 +267,26 @@ public enum CatalogErrorType {
     ELIGIBILITY_ASSIGNMENT_EFFECTIVE_RANGE_INVALID("CAT_400_522", "Eligibility assignment effective range invalid", "The eligibility assignment effective date range is invalid."),
 
     // -------------------------------------------------
+    // EligibilityRule
+    // -------------------------------------------------
+    ELIGIBILITY_RULE_NOT_FOUND("CAT_404_580", "Eligibility rule not found", "The eligibility rule was not found."),
+    ELIGIBILITY_RULE_ALREADY_EXISTS("CAT_400_581", "Eligibility rule already exists", "An eligibility rule with the same code already exists."),
+    ELIGIBILITY_RULE_REQUEST_REQUIRED("CAT_400_582", "Eligibility rule request required", "The eligibility rule request body is required."),
+    ELIGIBILITY_RULE_REQUEST_INVALID("CAT_400_583", "Eligibility rule request invalid", "The eligibility rule request is invalid."),
+    ELIGIBILITY_RULE_CODE_REQUIRED("CAT_400_584", "Eligibility rule code required", "The eligibility rule code is required."),
+    ELIGIBILITY_RULE_CODE_FORMAT_INVALID("CAT_400_585", "Eligibility rule code format invalid", "The eligibility rule code must contain only alphanumeric characters, hyphens, or underscores."),
+    ELIGIBILITY_RULE_NAME_REQUIRED("CAT_400_586", "Eligibility rule name required", "The eligibility rule name is required."),
+    ELIGIBILITY_RULE_FACT_NAME_REQUIRED("CAT_400_587", "Eligibility rule fact name required", "The fact name is required."),
+    ELIGIBILITY_RULE_OPERATOR_REQUIRED("CAT_400_588", "Eligibility rule operator required", "The eligibility operator is required."),
+    ELIGIBILITY_RULE_COMPARISON_VALUE_REQUIRED("CAT_400_589", "Eligibility rule comparison value required", "The comparison value is required."),
+    ELIGIBILITY_RULE_FAILED("CAT_403_500", "Eligibility rule failed", "The eligibility rule failed."),
+    ELIGIBILITY_FAILED("CAT_403_501", "Eligibility failed", "The item is not eligible for this request."),
+
+    // -------------------------------------------------
     // AvailabilityPolicy
     // -------------------------------------------------
-    AVAILABILITY_POLICY_NOT_FOUND("CAT_404_530", "Availability policy not found", "The availability policy was not found."),
+    AVAILABILITY_POLICY_NOT_FOUND("CAT_404_401", "Availability policy not found", "The availability policy was not found."),
+    AVAILABILITY_POLICY_INACTIVE("CAT_403_402", "Availability policy inactive", "The availability policy is inactive."),
     AVAILABILITY_POLICY_ALREADY_EXISTS("CAT_400_531", "Availability policy already exists", "An availability policy with the same code already exists."),
     AVAILABILITY_POLICY_REQUEST_REQUIRED("CAT_400_532", "Availability policy request required", "The availability policy request body is required."),
     AVAILABILITY_POLICY_REQUEST_INVALID("CAT_400_533", "Availability policy request invalid", "The availability policy request is invalid."),
@@ -272,6 +296,8 @@ public enum CatalogErrorType {
     AVAILABILITY_POLICY_MODE_REQUIRED("CAT_400_537", "Availability policy mode required", "The availability mode is required."),
     AVAILABILITY_POLICY_MODE_INVALID("CAT_400_538", "Availability policy mode invalid", "The provided availability mode is not valid."),
     AVAILABILITY_POLICY_DATE_RANGE_INVALID("CAT_400_539", "Availability policy date range invalid", "The availability policy date range is invalid."),
+    AVAILABILITY_ASSIGNMENT_NOT_FOUND("CAT_404_400", "Availability assignment not found", "No availability assignment was found."),
+    AVAILABILITY_OUTSIDE_WINDOW("CAT_403_403", "Availability outside window", "The item is outside its availability window."),
 
     // -------------------------------------------------
     // Bundle
@@ -298,77 +324,11 @@ public enum CatalogErrorType {
     BUNDLE_ITEM_MISMATCH("CAT_400_559", "Bundle item mismatch", "The bundle item does not belong to the specified bundle."),
 
     // -------------------------------------------------
-    // Channel
+    // Currency / Pricing
     // -------------------------------------------------
-    CHANNEL_NOT_FOUND("CAT_404_560", "Channel not found", "The channel was not found."),
-    CHANNEL_ALREADY_EXISTS("CAT_400_561", "Channel already exists", "A channel with the same code already exists."),
-    CHANNEL_REQUEST_REQUIRED("CAT_400_562", "Channel request required", "The channel request body is required."),
-    CHANNEL_REQUEST_INVALID("CAT_400_563", "Channel request invalid", "The channel request is invalid."),
-    CHANNEL_CODE_REQUIRED("CAT_400_564", "Channel code required", "The channel code is required."),
-    CHANNEL_CODE_FORMAT_INVALID("CAT_400_565", "Channel code format invalid", "The channel code must contain only alphanumeric characters, hyphens, or underscores."),
-    CHANNEL_NAME_REQUIRED("CAT_400_566", "Channel name required", "The channel name is required."),
-
-    // -------------------------------------------------
-    // CountryJurisdiction
-    // -------------------------------------------------
-    COUNTRY_JURISDICTION_NOT_FOUND("CAT_404_570", "Country jurisdiction not found", "The country jurisdiction was not found."),
-    COUNTRY_JURISDICTION_ALREADY_EXISTS("CAT_400_571", "Country jurisdiction already exists", "A country jurisdiction with the same country code already exists."),
-    COUNTRY_JURISDICTION_REQUEST_REQUIRED("CAT_400_572", "Country jurisdiction request required", "The country jurisdiction request body is required."),
-    COUNTRY_JURISDICTION_REQUEST_INVALID("CAT_400_573", "Country jurisdiction request invalid", "The country jurisdiction request is invalid."),
-    COUNTRY_JURISDICTION_CODE_REQUIRED("CAT_400_574", "Country code required", "The country code is required."),
-    COUNTRY_JURISDICTION_CODE_TOO_LONG("CAT_400_575", "Country code too long", "The country code must not exceed 10 characters."),
-    COUNTRY_JURISDICTION_NAME_REQUIRED("CAT_400_576", "Country jurisdiction name required", "The country jurisdiction name is required."),
-
-    // -------------------------------------------------
-    // EligibilityRule
-    // -------------------------------------------------
-    ELIGIBILITY_RULE_NOT_FOUND("CAT_404_580", "Eligibility rule not found", "The eligibility rule was not found."),
-    ELIGIBILITY_RULE_ALREADY_EXISTS("CAT_400_581", "Eligibility rule already exists", "An eligibility rule with the same code already exists."),
-    ELIGIBILITY_RULE_REQUEST_REQUIRED("CAT_400_582", "Eligibility rule request required", "The eligibility rule request body is required."),
-    ELIGIBILITY_RULE_REQUEST_INVALID("CAT_400_583", "Eligibility rule request invalid", "The eligibility rule request is invalid."),
-    ELIGIBILITY_RULE_CODE_REQUIRED("CAT_400_584", "Eligibility rule code required", "The eligibility rule code is required."),
-    ELIGIBILITY_RULE_CODE_FORMAT_INVALID("CAT_400_585", "Eligibility rule code format invalid", "The eligibility rule code must contain only alphanumeric characters, hyphens, or underscores."),
-    ELIGIBILITY_RULE_NAME_REQUIRED("CAT_400_586", "Eligibility rule name required", "The eligibility rule name is required."),
-    ELIGIBILITY_RULE_FACT_NAME_REQUIRED("CAT_400_587", "Eligibility rule fact name required", "The fact name is required."),
-    ELIGIBILITY_RULE_OPERATOR_REQUIRED("CAT_400_588", "Eligibility rule operator required", "The eligibility operator is required."),
-    ELIGIBILITY_RULE_COMPARISON_VALUE_REQUIRED("CAT_400_589", "Eligibility rule comparison value required", "The comparison value is required."),
-
-    // -------------------------------------------------
-    // MarketSegment
-    // -------------------------------------------------
-    MARKET_SEGMENT_NOT_FOUND("CAT_404_590", "Market segment not found", "The market segment was not found."),
-    MARKET_SEGMENT_ALREADY_EXISTS("CAT_400_591", "Market segment already exists", "A market segment with the same code already exists."),
-    MARKET_SEGMENT_REQUEST_REQUIRED("CAT_400_592", "Market segment request required", "The market segment request body is required."),
-    MARKET_SEGMENT_REQUEST_INVALID("CAT_400_593", "Market segment request invalid", "The market segment request is invalid."),
-    MARKET_SEGMENT_CODE_REQUIRED("CAT_400_594", "Market segment code required", "The market segment code is required."),
-    MARKET_SEGMENT_CODE_FORMAT_INVALID("CAT_400_595", "Market segment code format invalid", "The market segment code must contain only alphanumeric characters, hyphens, or underscores."),
-    MARKET_SEGMENT_NAME_REQUIRED("CAT_400_596", "Market segment name required", "The market segment name is required."),
-
-    // -------------------------------------------------
-    // Offer (CRUD)
-    // -------------------------------------------------
-    OFFER_CRUD_NOT_FOUND("CAT_404_600", "Offer not found", "The offer was not found."),
-    OFFER_CRUD_ALREADY_EXISTS("CAT_400_601", "Offer already exists", "An offer with the same code already exists."),
-    OFFER_CRUD_REQUEST_REQUIRED("CAT_400_602", "Offer request required", "The offer request body is required."),
-    OFFER_CRUD_REQUEST_INVALID("CAT_400_603", "Offer request invalid", "The offer request is invalid."),
-    OFFER_CRUD_CODE_REQUIRED("CAT_400_604", "Offer code required", "The offer code is required."),
-    OFFER_CRUD_CODE_FORMAT_INVALID("CAT_400_605", "Offer code format invalid", "The offer code must contain only alphanumeric characters, hyphens, or underscores."),
-    OFFER_CRUD_NAME_REQUIRED("CAT_400_606", "Offer name required", "The offer name is required."),
-    OFFER_CRUD_PRODUCT_ID_REQUIRED("CAT_400_607", "Offer product ID required", "The product ID is required."),
-    OFFER_CRUD_DATE_RANGE_INVALID("CAT_400_608", "Offer date range invalid", "The offer sales date range is invalid."),
-
-    // -------------------------------------------------
-    // PriceAdjustment
-    // -------------------------------------------------
-    PRICE_ADJUSTMENT_NOT_FOUND("CAT_404_610", "Price adjustment not found", "The price adjustment was not found."),
-    PRICE_ADJUSTMENT_ALREADY_EXISTS("CAT_400_611", "Price adjustment already exists", "A price adjustment already exists for this rule."),
-    PRICE_ADJUSTMENT_REQUEST_REQUIRED("CAT_400_612", "Price adjustment request required", "The price adjustment request body is required."),
-    PRICE_ADJUSTMENT_REQUEST_INVALID("CAT_400_613", "Price adjustment request invalid", "The price adjustment request is invalid."),
-    PRICE_ADJUSTMENT_RULE_ID_REQUIRED("CAT_400_614", "Price adjustment rule ID required", "The price rule ID is required."),
-    PRICE_ADJUSTMENT_TYPE_REQUIRED("CAT_400_615", "Price adjustment type required", "The adjustment type is required."),
-    PRICE_ADJUSTMENT_VALUE_TYPE_REQUIRED("CAT_400_616", "Price adjustment value type required", "The adjustment value type is required."),
-    PRICE_ADJUSTMENT_VALUE_REQUIRED("CAT_400_617", "Price adjustment value required", "The adjustment value is required."),
-    PRICE_ADJUSTMENT_VALUE_INVALID("CAT_400_618", "Price adjustment value invalid", "The adjustment value must be greater than zero."),
+    INVALID_CURRENCY("CAT_400_216", "Invalid currency", "The currency is invalid."),
+    CURRENCY_MISMATCH("CAT_400_217", "Currency mismatch", "The requested currency does not match the offer currency."),
+    PRICE_LIST_CURRENCY_MISMATCH("CAT_400_218", "Price list currency mismatch", "The requested currency does not match the price list currency."),
 
     // -------------------------------------------------
     // PriceList
@@ -385,19 +345,37 @@ public enum CatalogErrorType {
     // -------------------------------------------------
     // PriceRule
     // -------------------------------------------------
-    PRICE_RULE_CRUD_NOT_FOUND("CAT_404_630", "Price rule not found", "The price rule was not found."),
-    PRICE_RULE_CRUD_ALREADY_EXISTS("CAT_400_631", "Price rule already exists", "A price rule already exists for this price list."),
-    PRICE_RULE_CRUD_REQUEST_REQUIRED("CAT_400_632", "Price rule request required", "The price rule request body is required."),
-    PRICE_RULE_CRUD_REQUEST_INVALID("CAT_400_633", "Price rule request invalid", "The price rule request is invalid."),
-    PRICE_RULE_CRUD_PRICE_LIST_ID_REQUIRED("CAT_400_634", "Price rule price list ID required", "The price list ID is required."),
-    PRICE_RULE_CRUD_TYPE_REQUIRED("CAT_400_635", "Price rule type required", "The price rule type is required."),
-    PRICE_RULE_CRUD_BASE_PRICE_REQUIRED("CAT_400_636", "Price rule base price required", "The base price is required."),
-    PRICE_RULE_CRUD_BASE_PRICE_INVALID("CAT_400_637", "Price rule base price invalid", "The base price must be greater than or equal to zero."),
+    PRICE_RULE_NOT_FOUND("CAT_404_630", "Price rule not found", "The price rule was not found."),
+    PRICE_RULE_INACTIVE("CAT_403_631", "Price rule inactive", "The price rule is inactive."),
+    PRICE_RULE_OUTSIDE_WINDOW("CAT_403_632", "Price rule outside window", "The price rule is outside its active window."),
+    PRICE_RULE_ALREADY_EXISTS("CAT_400_631", "Price rule already exists", "A price rule already exists for this price list."),
+    PRICE_RULE_REQUEST_REQUIRED("CAT_400_632", "Price rule request required", "The price rule request body is required."),
+    PRICE_RULE_REQUEST_INVALID("CAT_400_633", "Price rule request invalid", "The price rule request is invalid."),
+    PRICE_RULE_PRICE_LIST_ID_REQUIRED("CAT_400_634", "Price rule price list ID required", "The price list ID is required."),
+    PRICE_RULE_TYPE_REQUIRED("CAT_400_635", "Price rule type required", "The price rule type is required."),
+    PRICE_RULE_BASE_PRICE_REQUIRED("CAT_400_636", "Price rule base price required", "The base price is required."),
+    PRICE_RULE_BASE_PRICE_INVALID("CAT_400_637", "Price rule base price invalid", "The base price must be greater than or equal to zero."),
 
     // -------------------------------------------------
-    // TaxClass
+    // PriceAdjustment
     // -------------------------------------------------
-    TAX_CLASS_CRUD_NOT_FOUND("CAT_404_640", "Tax class not found", "The tax class was not found."),
+    PRICE_ADJUSTMENT_NOT_FOUND("CAT_404_610", "Price adjustment not found", "The price adjustment was not found."),
+    PRICE_ADJUSTMENT_ALREADY_EXISTS("CAT_400_611", "Price adjustment already exists", "A price adjustment already exists for this rule."),
+    PRICE_ADJUSTMENT_REQUEST_REQUIRED("CAT_400_612", "Price adjustment request required", "The price adjustment request body is required."),
+    PRICE_ADJUSTMENT_REQUEST_INVALID("CAT_400_613", "Price adjustment request invalid", "The price adjustment request is invalid."),
+    PRICE_ADJUSTMENT_RULE_ID_REQUIRED("CAT_400_614", "Price adjustment rule ID required", "The price rule ID is required."),
+    PRICE_ADJUSTMENT_TYPE_REQUIRED("CAT_400_615", "Price adjustment type required", "The adjustment type is required."),
+    PRICE_ADJUSTMENT_VALUE_TYPE_REQUIRED("CAT_400_616", "Price adjustment value type required", "The adjustment value type is required."),
+    PRICE_ADJUSTMENT_VALUE_REQUIRED("CAT_400_617", "Price adjustment value required", "The adjustment value is required."),
+    PRICE_ADJUSTMENT_VALUE_INVALID("CAT_400_618", "Price adjustment value invalid", "The adjustment value must be greater than zero."),
+
+    // -------------------------------------------------
+    // Tax
+    // -------------------------------------------------
+    TAX_ASSIGNMENT_NOT_FOUND("CAT_404_300", "Tax assignment not found", "No tax assignment was found."),
+
+    // TaxClass
+    TAX_CLASS_NOT_FOUND("CAT_404_640", "Tax class not found", "The tax class was not found."),
     TAX_CLASS_ALREADY_EXISTS("CAT_400_641", "Tax class already exists", "A tax class with the same code already exists."),
     TAX_CLASS_REQUEST_REQUIRED("CAT_400_642", "Tax class request required", "The tax class request body is required."),
     TAX_CLASS_REQUEST_INVALID("CAT_400_643", "Tax class request invalid", "The tax class request is invalid."),
@@ -405,10 +383,8 @@ public enum CatalogErrorType {
     TAX_CLASS_CODE_FORMAT_INVALID("CAT_400_645", "Tax class code format invalid", "The tax class code must contain only alphanumeric characters, hyphens, or underscores."),
     TAX_CLASS_NAME_REQUIRED("CAT_400_646", "Tax class name required", "The tax class name is required."),
 
-    // -------------------------------------------------
     // TaxRule
-    // -------------------------------------------------
-    TAX_RULE_CRUD_NOT_FOUND("CAT_404_650", "Tax rule not found", "The tax rule was not found."),
+    TAX_RULE_NOT_FOUND("CAT_404_650", "Tax rule not found", "The tax rule was not found."),
     TAX_RULE_ALREADY_EXISTS("CAT_400_651", "Tax rule already exists", "A tax rule with the same code already exists."),
     TAX_RULE_REQUEST_REQUIRED("CAT_400_652", "Tax rule request required", "The tax rule request body is required."),
     TAX_RULE_REQUEST_INVALID("CAT_400_653", "Tax rule request invalid", "The tax rule request is invalid."),
@@ -448,3 +424,4 @@ public enum CatalogErrorType {
         }
     }
 }
+

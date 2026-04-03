@@ -20,7 +20,7 @@ public class PriceAdjustmentValidator {
     public Mono<Void> validatePriceRule(UUID priceRuleId) {
         if (priceRuleId == null) return Mono.error(CatalogException.of(CatalogErrorType.PRICE_ADJUSTMENT_RULE_ID_REQUIRED));
         return priceRuleRepository.findById(priceRuleId)
-                .switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_CRUD_NOT_FOUND))).then();
+                .switchIfEmpty(Mono.error(CatalogException.of(CatalogErrorType.PRICE_RULE_NOT_FOUND))).then();
     }
 
     public Mono<PriceAdjustmentEntity> load(UUID id) {
